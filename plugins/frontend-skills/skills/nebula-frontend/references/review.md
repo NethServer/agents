@@ -95,6 +95,9 @@ it once for the project with a few examples, not line by line.
   write action without its `loading` state. Before reporting a call, check whether another call
   of the same part already shows its states, as with calls in parallel, and skip calls that show
   nothing, such as prefetches.
+- **Row actions**, by "Tables" in https://nethesis.github.io/nebula-design-system/layout.md: a
+  table whose objects have a page of their own, where a row has no *Details* button (`tertiary`,
+  eye icon) before its menu, as when only the name links to the page.
 - **Detail pages**, by "Page" in https://nethesis.github.io/nebula-design-system/layout.md: a
   detail page without the breadcrumb above its title, or with a back link or button to its list
   (`Back`, `Go to <list>`, an arrow-left link) instead of it.
