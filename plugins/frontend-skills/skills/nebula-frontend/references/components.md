@@ -73,6 +73,10 @@ with their Storybook links and the code of their stories.
   page header, the buttons of cards, forms in a page, such as a settings page, the notification
   about a field, dashboards of cards, the pagination of tables, one `primary` button per
   view or dialog, small screens and toasts.
+- **A detail page**, such as the page of one object of a list: a breadcrumb above the title, as
+  "Page" in the Layout page says, never a back link or button such as *Go to Events*. The library
+  has no breadcrumb component yet: use what the project has (in My Nethesis, `PageBreadcrumb`),
+  else build it the same way, with `NeLink` for the list and `NeSkeleton` while the name loads.
 - **Compact view**: an item of the account menu, as "Top bar" in the Layout page says. It sets
   the class `compact` on `<html>`, and the main CSS of the project tightens the spacing there:
   `html.compact { --spacing: 0.2rem; }`, since every Tailwind 4 spacing utility derives from

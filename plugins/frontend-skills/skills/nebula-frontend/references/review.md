@@ -95,6 +95,9 @@ it once for the project with a few examples, not line by line.
   write action without its `loading` state. Before reporting a call, check whether another call
   of the same part already shows its states, as with calls in parallel, and skip calls that show
   nothing, such as prefetches.
+- **Detail pages**, by "Page" in https://nethesis.github.io/nebula-design-system/layout.md: a
+  detail page without the breadcrumb above its title, or with a back link or button to its list
+  (`Back`, `Go to <list>`, an arrow-left link) instead of it.
 - **Empty state background**, by "Empty state" in
   https://nethesis.github.io/nebula-design-system/loading-and-errors.md: an `NeEmptyState` on the
   page, in place of a table or a list, without `bg-white dark:bg-gray-950`, or with a class that
