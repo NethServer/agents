@@ -28,37 +28,49 @@ pgrep -x sngrep | while read p; do ps -o pid,etimes,cmd -p "$p"; done
 If the incident has already passed and the Metrics module is installed, use
 its Prometheus history to compare the affected window with a baseline before
 and after it. Resolve the module ID and node from `api-cli run
-list-installed-modules`, then confirm the running Prometheus container in that
-module's Podman context. The commands below use `metrics1` as an example.
+list-installed-modules`. Metrics runs on the cluster leader. On that node,
+confirm the Prometheus container is running in the module's Podman context.
+The commands below use `metrics1` as an example.
 
 ```bash
-runagent -m metrics1 podman ps -a
-runagent -m metrics1 podman port prometheus
-runagent -m metrics1 podman inspect prometheus --format '{{json .Args}}'
-runagent -m metrics1 podman exec prometheus promtool --version
+runagent -m metrics1 podman ps --filter name=prometheus
 ```
 
-An empty port listing can mean the listener is available only inside the
-container. Use the loopback address and port confirmed by
-`--web.listen-address`. This example uses `127.0.0.1:9091`. Inspect only the
-needed startup argument and omit other arguments from the incident report.
+Prometheus uses host networking and listens on `127.0.0.1:9091` on the
+leader. Its local API uses the configured `PROMETHEUS_PATH` prefix. Read
+only that variable. If the lookup fails, resolve the module context before
+querying. Keep the path and full URL out of the incident report.
 
 ```bash
-runagent -m metrics1 podman exec prometheus promtool query instant http://127.0.0.1:9091 'count by (job) (up)'
-runagent -m metrics1 podman exec prometheus promtool query instant http://127.0.0.1:9091 'count by (__name__) ({__name__=~"ns8_container_.*|node_disk_.*_total"})'
-runagent -m metrics1 podman exec prometheus promtool query range --start=2026-01-01T10:00:00Z --end=2026-01-01T11:00:00Z --step=60s http://127.0.0.1:9091 '100 * max(rate(node_disk_io_time_seconds_total[3m]))'
-runagent -m metrics1 podman exec prometheus promtool query range --start=2026-01-01T10:00:00Z --end=2026-01-01T11:00:00Z --step=60s http://127.0.0.1:9091 'max(rate(ns8_container_blkio_bytes_total{container="mariadb",device="sda",op="read"}[3m]))/1048576'
+prom_path=$(runagent -m metrics1 sh -c 'printf "%s" "${PROMETHEUS_PATH:-}"')
+prom_url="http://127.0.0.1:9091${prom_path:+/${prom_path}}"
+
+curl -fsS "$prom_url/metrics" | grep '^prometheus_tsdb_lowest_timestamp_seconds '
+runagent -m metrics1 podman exec prometheus promtool query instant "$prom_url" 'count by (job) (up)'
+runagent -m metrics1 podman exec prometheus promtool query instant "$prom_url" 'count by (node, device) (node_disk_io_time_seconds_total)'
+runagent -m metrics1 podman exec prometheus promtool query instant "$prom_url" 'count by (node, module, container, device) (ns8_container_blkio_bytes_total{op="read"})'
 ```
 
-Replace the example interval with the incident timestamps in UTC, and use
-the observed container and block-device labels. The third query shows disk
-busy time in percent and the fourth shows container reads in MiB/s. Choose
-one device layer to avoid counting the same I/O at both the physical disk
-and its logical volume. Correlate metrics with access or service logs and
-check scrape coverage before interpreting missing samples. If Metrics or the
-relevant series are unavailable, continue with logs and the available host
-diagnostics. Through Gate, submit each command separately and honor its
-approval result.
+Compare the oldest stored timestamp (Unix seconds) with the incident and
+baseline. Prometheus retains 15 days by default. History on the current
+leader may also start after a leadership change because Metrics is removed
+from the former leader when it becomes a worker. Check scrape coverage for
+the requested series within the available history. Missing samples leave
+that part of the window unverified.
+
+Use the incident timestamps in UTC and substitute the affected node, module,
+container and device labels in the examples below. Choose one device layer
+to avoid counting the same I/O at the physical disk and its logical volume.
+
+```bash
+runagent -m metrics1 podman exec prometheus promtool query range --start=2026-01-01T10:00:00Z --end=2026-01-01T11:00:00Z --step=60s "$prom_url" '100 * rate(node_disk_io_time_seconds_total{node="2",device="sda"}[3m])'
+runagent -m metrics1 podman exec prometheus promtool query range --start=2026-01-01T10:00:00Z --end=2026-01-01T11:00:00Z --step=60s "$prom_url" 'rate(ns8_container_blkio_bytes_total{node="2",module="example1",container="mariadb",device="sda",op="read"}[3m])/1048576'
+```
+
+The first query shows disk busy time in percent and the second shows
+container reads in MiB/s. Correlate the metrics with access or service logs.
+If Metrics or the relevant series are unavailable, continue with logs and
+the available host diagnostics.
 
 ### Module inventory from Redis, read-only fallback
 
