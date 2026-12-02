@@ -23,7 +23,8 @@ It finds the English i18n file, the kind of project and its data-fetching librar
   hex and arbitrary colors, `style` attributes and arbitrary values, text dimmed with opacity,
   click handlers on elements that are not buttons or links, links without an address,
   `aria-label` on elements that show text, icons not imported one by one, `circle-*` icons
-  inside a badge, and, in Tailwind CSS 4 projects, Tailwind 3 class names such as
+  inside a badge, focus rings of the primary palette with a shade other than 300 in the dark
+  theme, and, in Tailwind CSS 4 projects, Tailwind 3 class names such as
   `break-words` and `flex-shrink-0`;
 - only in projects that use `@nethesis/vue-components`: raw elements that usually have a
   component and date pickers of other libraries (not in vue-components itself), deprecated
@@ -117,8 +118,9 @@ it once for the project with a few examples, not line by line.
   https://nethesis.github.io/nebula-design-system/accessibility.md: form fields without a label,
   or a label linked to the wrong field (two fields with the same `id`); click handlers on
   elements that are not buttons or links, and links without an `href` (`NeLink` with only
-  `@click`), which the keyboard cannot reach; focus rings removed without a replacement; an
-  `aria-label` that replaces the visible text of a link or a button instead of containing it;
+  `@click`), which the keyboard cannot reach; focus rings removed without a replacement, or
+  with a shade of the primary palette other than 300 in the dark theme, such as
+  `dark:focus:ring-primary-200`; an `aria-label` that replaces the visible text of a link or a button instead of containing it;
   text dimmed with opacity (`text-gray-900/60`, `opacity-70`), except on disabled controls,
   soft-deleted or turned-off items included (they take the tertiary neutral text and icon tokens and
   a status); status shown by color alone; overlays built by hand instead of `NeModal` or

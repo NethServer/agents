@@ -135,9 +135,10 @@ the JSON files with `jq`: a tool that summarizes a page loses the field names.
   end in `Label` (`clearSearchLabel`, `closeAriaLabel`, `noOptionsLabel`…): their defaults are
   English, so pass each one that the component shows in the way you use it, such as the close
   label when there is a close button.
-- Interactive elements must work with the keyboard and keep a visible focus ring: a click
-  handler goes on a button or a link, never on a `div`, a `span` or a table row, and a link
-  (`NeLink`, `<a>`) needs an `href`: for an action, use `NeButton`. Form fields need a label.
+- Interactive elements must work with the keyboard and keep a visible focus ring, the one of
+  `foundations.json`: `focus-visible:ring-2 focus-visible:ring-primary-500`, shade 300 in the
+  dark theme (`dark:focus-visible:ring-primary-300`). A click handler goes on a button or a
+  link, never on a `div`, a `span` or a table row, and a link (`NeLink`, `<a>`) needs an `href`: for an action, use `NeButton`. Form fields need a label.
   A control that shows only on hover also shows with the focus, and its action is also where
   touch screens reach it, such as the row menu. The other accessibility rules, such as no text
   dimmed with opacity, no status shown by color alone, targets of at least 24 × 24 px and the

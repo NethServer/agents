@@ -206,6 +206,15 @@ grep -rlE '<NeBadge' "${scope[@]}" "${views[@]}" | while read -r f; do
     }' "$f"
 done | report
 
+# A class is matched when it has the dark and a focus variant, in any order,
+# such as dark:focus-visible:ring-primary-200 or focus:dark:ring-primary-200.
+section "focus rings of the primary palette in the dark theme: use shade 300 (dark:focus-visible:ring-primary-300)"
+grep -rnE 'ring-primary-[0-9]+' "${scope[@]}" "${views[@]}" |
+  perl -ne 'my ($loc) = /^([^:]+:\d+):/;
+    my @bad = grep { /(^|:)dark:/ && /focus/ && !/ring-primary-300$/ }
+      /([a-z:-]*:ring-primary-[0-9]+)\b/g;
+    print "$loc: @bad\n" if @bad' | report
+
 $has_vc || exit 0
 
 if ! $library; then
