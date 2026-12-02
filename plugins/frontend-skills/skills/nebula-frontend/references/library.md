@@ -13,9 +13,8 @@ deprecations. This file adds what the design system needs.
   aria label, gets an English default written by the writing guidelines (`references/text.md`).
   Optional content, such as a title or a description, defaults to `''`.
 - **Compatibility**: add props, slots and events; do not rename or remove them.
-- **Focus ring**: the classes of `foundations.json`, with shade 300 in the dark theme
-  (`dark:focus-visible:ring-primary-300`). The few components that use another shade, such as
-  200 or 500, are wrong: don't copy them.
+- **Focus ring**: the classes of the focus ring in `foundations.json`, for both themes. The few
+  components that use another shade in the dark theme are wrong: don't copy them.
 - **Accessibility**: besides the keyboard and the focus ring, give dialogs a name and a
   description: the title in Headless UI's `DialogTitle`, as `NeModal` does, and the description in
   `DialogDescription`.

@@ -34,7 +34,7 @@ In product code strings go through `t()`; in mockups write the real English text
 
 ## 2. Create item drawer
 
-Story: `PatternCreateItemDrawer`. Team rules: footer Tertiary `Cancel` + Primary `Create` (pending decision: the story and the site still say `Create contact`); radio buttons always stacked vertically; edit variant titled `Edit <object>` with `Save`. After saving, the Success toast pattern runs only if the change is applied immediately. Long or multi-step forms → a page with `NeStepper`.
+Story: `PatternCreateItemDrawer`. Team rules: footer Tertiary `Cancel` + Primary `Create` (the story still says `Create contact`); radio buttons always stacked vertically; edit variant titled `Edit <object>` with `Save`. After saving, the Success toast pattern runs only if the change is applied immediately. Long or multi-step forms → a page with `NeStepper`.
 
 ## 3. Delete item modal
 
