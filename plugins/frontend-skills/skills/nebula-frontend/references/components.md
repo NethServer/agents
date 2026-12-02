@@ -66,6 +66,8 @@ with their Storybook links and the code of their stories.
   object so that it can be restored, such as My Nethesis, follow the "Delete and destroy
   confirmation" of the writing guidelines.
 - **A status** (enabled, expired, online…): `NeBadgeV2`.
+- **A count** next to a label, such as the rows of a tab or the options selected in a filter:
+  `NeBadgeV2` of size `xs`, gray unless the count has a meaning of its own.
 - **Buttons that start an action**: `NeButton` with the `kind` its story uses for that role, and
   `loading` bound while the action runs.
 - **Layout**: follow https://nethesis.github.io/nebula-design-system/layout.md for where the
