@@ -67,7 +67,6 @@ Decisions of the UX team that are already valid but not yet published on the sit
 | **Custom icons without an agreed meaning are proposed, not avoided**: when a meaning has no icon, propose to the designer both the fitting Nethesis custom icons of the `customIconsWithoutMeaning` list in `icons.json` and a free Font Awesome Solid icon; the designer chooses, then the meaning is added to the dictionary. Never use one without asking. | "Do not use the custom icons listed in customIconsWithoutMeaning" | `foundations.md` "Icons"; `components.md` §11; workflow step 4 |
 | **Status = icon + label, never a badge** (Nebula Figma) | site accessibility "A badge that says Expired"; `NeBadgeV2` described for statuses | `components.md` §1, §4; `patterns.md` §1 |
 | **Italian of `Something went wrong.` = `Qualcosa è andato storto.`** | no Italian given | Italian translations |
-| **Focus ring in the dark theme = `primary-200`** (token `Product Primary/<product>/Focus` dark) | `foundations.json` gives `ring-primary-500` for both themes | `foundations.md`; `figma-components.md` §1 |
 | **Elevation meanings** (Figma variables updated, site colors not re-exported yet): L0 main surfaces such as sidebar and top bar; L1 page and drawer background; L2 content on L1; L2 invert alternative content on L1 (cards); L3 content on L2; L4 content on L3. | old token descriptions in `colors.json` | `foundations.md` "Choosing colors" |
 
 Team rules from the Nebula Figma file that the site doesn't cover (not inconsistencies): kebab trigger = Icon button Tertiary (primary color), danger items last after a divider; table body cells Text/Secondary neutral Regular, headers Text/Primary neutral; empty states with a Solid icon and almost always a description (optional on the site, strongly recommended by the team); radio buttons always vertical; row action `Edit` (details in the edit drawer) with the name not clickable, `Details` only for a dedicated page. They are in `components.md` and `patterns.md`.
@@ -95,7 +94,7 @@ Read what the task needs; don't load everything up front. "live" files are read 
 | live `writing-guidelines.md` | Any time you write, change or review user-facing text (English and Italian). |
 | live `glossary.json` | Choosing the word for an action or object, terms to avoid, Italian translations, product names. |
 | live `icons.json` | Choosing any icon: meaning → icon, icons to avoid, sidebar and custom icons. |
-| `references/foundations.md` | Using colors, surfaces and icons in a mockup; pending decisions on elevation and focus. |
+| `references/foundations.md` | Using colors, surfaces and icons in a mockup; pending decision on elevation. |
 | live `colors.json` | Exact semantic token and Tailwind classes for a color. |
 | live `foundations.json` | Exact typography, icon sizes, spacing, radius, focus ring, elevation, shadow values. |
 | live `accessibility.md` | Contrast, color, keyboard, focus, screen readers. |

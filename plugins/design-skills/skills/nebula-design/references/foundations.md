@@ -30,10 +30,6 @@ Figma variables are updated, `site/colors.md` still has the old descriptions unt
 - L2 invert `bg-white dark:bg-gray-950`: alternative content on L1, such as cards (`NeCard` default) and the empty states of the Storybook patterns
 - L3 `bg-gray-200 dark:bg-gray-700`: content on L2; L4 `bg-gray-300 dark:bg-gray-600`: content on L3
 
-## Focus ring in the dark theme (pending decision)
-
-The site gives `ring-primary-500` for both themes; the team uses `Product Primary/Focus` dark = `primary-200` (`dark:focus-visible:ring-primary-200`).
-
 ## Icons in mockups
 
 **Where to take them:** from the Nebula Design System artifact, `project/assets/icons/icon-data.js` (Solid, Light and Nethesis custom icons as SVG, names in PascalCase, Light variants ending in `Light`: `block-brick-fire` → `BlockBrickFire`, inactive sidebar `HouseLight`), or the `Icon` component of its bundle. Never placeholders, never Font Awesome from the internet (it lacks the Light and custom icons).
