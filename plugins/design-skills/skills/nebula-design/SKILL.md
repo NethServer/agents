@@ -74,6 +74,10 @@ Decisions of the UX team that are already valid but not yet published on the sit
 
 Team rules from the Nebula Figma file that the site doesn't cover (not inconsistencies): kebab trigger = Icon button Tertiary (primary color), danger items last after a divider; table body cells Text/Secondary neutral Regular, headers Text/Primary neutral; empty states with a Solid icon and almost always a description (optional on the site, strongly recommended by the team); radio buttons always vertical; row action `Edit` (details in the edit drawer) with the name not clickable, `Details` only for a dedicated page. They are in `components.md` and `patterns.md`.
 
+**Company icons (My Nethesis).** Wherever a company is shown with an icon (table cells such as Assigned company and Managed by, detail rows, company cards and headers), use the Nebula Figma component **Rounded icon** (key `84fa9a263f38d5a303206999b1aad123d59d61e3`) with Type=Color and Product=My Nethesis, never a plain icon or an Avatar: customer = `building`, Color=Blue; reseller = `city`, Color=Purple; distributor = `globe`, Color=Pink. Background `Surface/Rounded icon/Gray My Nethesis` (gray-200 / dark gray-700); icon `Icon/Rounded icon/<Color> My Nethesis` (Blue: blue-700 / dark blue-400; Purple: purple-700 / dark purple-400; Pink: pink-600 / dark pink-400). Size 32 px in tables and card headers, 24 px in detail rows. In tables it is the `_element column` with Content=Avatar holding a Rounded icon. Prototype classes: `rounded-full bg-gray-200 dark:bg-gray-700` with the icon in the colors above.
+
+**Card typography and spacing.** Card titles (e.g. `NethVoice licenses`, portal names) are 16 px Medium (`Size/text-base/Medium`); card descriptions and list rows inside cards are 14 px Regular (`Size/text-sm/Regular`). Keep at least 16 px between a card title and its counter: let the title wrap rather than reducing the gap.
+
 When you find a new inconsistency between the skill and the site, tell the user what differs and how to update the skill: say which hand-written files (`SKILL.md`, `references/components.md`, `patterns.md`, `foundations.md`) need the same change by hand.
 
 ## Scope: Nebula or Carbon?
@@ -138,6 +142,8 @@ Read what the task needs; don't load everything up front. "live" files are read 
 - [ ] Modals: action-led title, no questions; body names the object without quotes and states consequences; main button repeats the title verb; Cancel vs Close
 - [ ] Toasts: only for actions applied immediately whose result isn't already visible (none for NethSecurity pending changes); `<Object> created` / `<Object type> <name> has been created`
 - [ ] Filters: noun labels, Reset filters / Reset selection / Clear selection / Clear filter used as in the guidelines
+- [ ] Company icons = Rounded icon Type=Color, My Nethesis (customer building Blue, reseller city Purple, distributor globe Pink), never plain icons or avatars
+- [ ] Card titles 16 px Medium, card descriptions and rows 14 px Regular, at least 16 px between card title and counter
 - [ ] Tables: header Text/Primary neutral, cells Text/Secondary neutral Regular; statuses as icon + label (no badges); row action Edit (or Details for a dedicated page); name not clickable; kebab = Tertiary icon button, Delete last after a divider
 - [ ] Forms: radio buttons stacked vertically; noun labels, optional fields marked (not required ones), `e.g.` placeholders, validation as instructions
 - [ ] Icons: the dictionary icon for each meaning, none from its "Avoid" list, missing meanings asked to the designer (with custom and Font Awesome candidates), the choice listed as a dictionary proposal, icon buttons with tooltip = accessible name
