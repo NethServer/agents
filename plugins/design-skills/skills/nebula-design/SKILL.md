@@ -42,7 +42,7 @@ Then read the source of the file (second column). These are the files the site i
 | https://nethesis.github.io/nebula-design-system/icons.json | `nebula-design-system/icons.yaml` (+ list below) | Meaning → icon, icons to avoid, sidebar icons, custom icons without a meaning | `site/icons.md` |
 | https://nethesis.github.io/nebula-design-system/colors.json | `nebula-design-system/data/colors.json` | Semantic color tokens with Tailwind classes, both themes | `site/colors.md` |
 | https://nethesis.github.io/nebula-design-system/foundations.json | `nebula-design-system/src/foundations.ts` | Typography, icon sizes, spacing, radius, focus ring, elevation, shadow | `site/foundations.md` |
-| https://nethesis.github.io/nebula-design-system/accessibility.md | `nebula-design-system/content/accessibility.md` | Contrast, color, keyboard, focus, screen readers | `site/accessibility.md` |
+| https://nethesis.github.io/nebula-design-system/accessibility.md | `nebula-design-system/content/accessibility.md` | Contrast, color, keyboard, focus, pointer and touch, screen readers | `site/accessibility.md` |
 | https://nethesis.github.io/nebula-design-system/introduction.md | `nebula-design-system/content/introduction.md` | What NDS is made of; how it applies to NethServer 8 | `site/introduction.md` |
 | https://nethesis.github.io/vue-components/components.json | `vue-components/src/components/*.vue` and `vue-components/stories/*.stories.ts` (patterns: `stories/Pattern*.stories.ts`) | What each Ne* component and pattern is for, deprecated → replacement | `site/components-index.md` |
 
@@ -97,7 +97,7 @@ Read what the task needs; don't load everything up front. "live" files are read 
 | `references/foundations.md` | Using colors, surfaces and icons in a mockup; pending decision on elevation. |
 | live `colors.json` | Exact semantic token and Tailwind classes for a color. |
 | live `foundations.json` | Exact typography, icon sizes, spacing, radius, focus ring, elevation, shadow values. |
-| live `accessibility.md` | Contrast, color, keyboard, focus, screen readers. |
+| live `accessibility.md` | Contrast, color, keyboard, focus, pointer and touch, screen readers. |
 | live `components.json` (vue-components) | What each Ne* component and pattern is for, deprecated → replacement, Storybook links. |
 | `vue-components/src/components/<Name>.vue` (repo) | Exact props/emits/slots of a Ne* component, only when the design depends on them. |
 | `references/figma-components.md` | Before drawing any component: specs read from the Nebula Figma file (side drawer, text input, radio, icon button, sidebar), focus rules, how to read a component that isn't there. |

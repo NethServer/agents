@@ -24,7 +24,9 @@ with their Storybook links and the code of their stories.
   `NeTable`, on the first load; on a refresh, the data stays and a delayed indicator appears: over
   a table, an indeterminate `NeProgressBar` over its top border, out of the layout; elsewhere, an
   `Updating…` spinner. Use what the project already has (in My Nethesis,
-  `UpdatingTableContainer` around a table, `<UpdatingSpinner :updating="…" />` elsewhere). An
+  `UpdatingTableContainer` around a table, `<UpdatingSpinner :updating="…" />` elsewhere).
+  `NeProgressBar` has no role of its own: put `Updating…`, `sr-only`, in a `role="status"`
+  element that stays mounted, so screen readers announce it. An
   indicator with a minimum time on screen stays mounted and gets the loading state as a prop:
   created and destroyed with `v-if`, it cannot outlast the load. With a data-fetching
   library, the skeleton is for a query with no data yet (`state.status === 'pending'` in Pinia
