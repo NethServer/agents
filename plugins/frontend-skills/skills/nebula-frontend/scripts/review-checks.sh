@@ -140,10 +140,14 @@ grep -rnE '\bstyle=["{]|\b[a-z-]+-\[[0-9.]+(px|rem)\]' "${scope[@]}" "${views[@]
 
 # Only the Tailwind 3 names that mean nothing else in Tailwind 4: shadow-sm,
 # rounded-sm, outline-none and ring still exist there with another size or
-# meaning, so a match could not tell which one was meant.
+# meaning, so a match could not tell which one was meant. The opacity classes
+# are gone and do nothing; the other names still work as deprecated aliases.
 if $tailwind4; then
-  section "Tailwind 3 class names: use shrink-*, grow-*, wrap-break-word, text-ellipsis, box-decoration-*, and an opacity modifier (bg-gray-900/50)"
-  grep -rnE '(^|[^a-z0-9-])(break-words|flex-(shrink|grow)(-[0-9]+)?|overflow-ellipsis|decoration-(slice|clone)|(bg|text|border|divide|ring|placeholder)-opacity-[0-9]+)([^a-z0-9-]|$)' "${scope[@]}" "${code[@]}" |
+  section "Tailwind 3 opacity classes, which do nothing in Tailwind 4: use an opacity modifier (bg-gray-900/50)"
+  grep -rnE '(^|[^a-z0-9-])(bg|text|border|divide|ring|placeholder)-opacity-[0-9]+([^a-z0-9-]|$)' "${scope[@]}" "${code[@]}" | report
+
+  section "Tailwind 3 class names that still work in Tailwind 4 but are deprecated: use shrink-*, grow-*, wrap-break-word, text-ellipsis, box-decoration-*"
+  grep -rnE '(^|[^a-z0-9-])(break-words|flex-(shrink|grow)(-[0-9]+)?|overflow-ellipsis|decoration-(slice|clone))([^a-z0-9-]|$)' "${scope[@]}" "${code[@]}" |
     grep -vE 'flex-(shrink|grow)[[:space:]]*:' | report
 fi
 
@@ -207,12 +211,14 @@ grep -rlE '<NeBadge' "${scope[@]}" "${views[@]}" | while read -r f; do
 done | report
 
 # A class is matched when it has the dark and a focus variant, in any order,
-# such as dark:focus-visible:ring-primary-200 or focus:dark:ring-primary-200.
+# such as dark:focus-visible:ring-primary-200 or focus:dark:ring-primary-200,
+# also with the important prefix of Tailwind 3 (dark:focus:!ring-primary-200).
+# -H keeps the file name when the scope is a single file.
 section "focus rings of the primary palette in the dark theme: use shade 300 (dark:focus-visible:ring-primary-300)"
-grep -rnE 'ring-primary-[0-9]+' "${scope[@]}" "${views[@]}" |
+grep -rnHE 'ring-primary-[0-9]+' "${scope[@]}" "${views[@]}" |
   perl -ne 'my ($loc) = /^([^:]+:\d+):/;
     my @bad = grep { /(^|:)dark:/ && /focus/ && !/ring-primary-300$/ }
-      /([a-z:-]*:ring-primary-[0-9]+)\b/g;
+      /([a-z:-]*:!?ring-primary-[0-9]+)\b/g;
     print "$loc: @bad\n" if @bad' | report
 
 $has_vc || exit 0

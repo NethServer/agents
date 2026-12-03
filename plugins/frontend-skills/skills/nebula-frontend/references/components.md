@@ -44,8 +44,8 @@ with their Storybook links and the code of their stories.
   `[5, 10, 25, 50, 100]`, as the *Table page* pattern. Keep the size the user chooses for that
   user and table with `savePreference` and `getPreference` of `@nethesis/vue-components`
   (`<table>PageSize`), as "Tables" in the Layout page says. Use what the project already has (in
-  My Nethesis, `loadPageSizeFromStorage` and `savePageSizeToStorage`). A new size goes back to
-  the first page.
+  My Nethesis, `loadPageSizeFromStorage` and `savePageSizeToStorage`). A new size, a search or
+  a filter brings the table back to its first page.
 - **A dashboard**: a grid of `NeCard` cards, counters, charts or other statistics, as
   "Dashboard" in the Layout page says: the icon and the title in the `title` slot, the number of
   a counter in the `topRight` slot. Use what the project already has (in My Nethesis,
@@ -84,7 +84,8 @@ with their Storybook links and the code of their stories.
 - **Compact view**: an item of the account menu, as "Top bar" in the Layout page says. It sets
   the class `compact` on `<html>`, and the main CSS of the project tightens the spacing there:
   `html.compact { --spacing: 0.2rem; }`, since every Tailwind 4 spacing utility derives from
-  `--spacing`. Save the choice per user with `savePreference('density', …)` and read it with
+  `--spacing`. Sizes on the same scale shrink too, such as `w-72` and the `size-4` of an icon,
+  while the font sizes stay: check fixed sizes and icons in the compact view. Save the choice per user with `savePreference('density', …)` and read it with
   `getPreference` when the user signs in. Use what the project already has (in My Nethesis, the
   density store).
 

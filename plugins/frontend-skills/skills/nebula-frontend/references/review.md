@@ -24,8 +24,9 @@ It finds the English i18n file, the kind of project and its data-fetching librar
   click handlers on elements that are not buttons or links, links without an address,
   `aria-label` on elements that show text, icons not imported one by one, `circle-*` icons
   inside a badge, focus rings of the primary palette with a shade other than 300 in the dark
-  theme, and, in Tailwind CSS 4 projects, Tailwind 3 class names such as
-  `break-words` and `flex-shrink-0`;
+  theme, and, in Tailwind CSS 4 projects, Tailwind 3 class names: the opacity classes such as
+  `bg-opacity-50`, which do nothing there, and, in a section of their own, deprecated names that
+  still work, such as `break-words` and `flex-shrink-0`;
 - only in projects that use `@nethesis/vue-components`: raw elements that usually have a
   component and date pickers of other libraries (not in vue-components itself), deprecated
   components, and the `@deprecated` lines of the installed version (of `src` in vue-components).
@@ -112,18 +113,19 @@ it once for the project with a few examples, not line by line.
   section, and a counter whose number is not a link to the list it counts.
 - **Table pagination**, by "Tables" in
   https://nethesis.github.io/nebula-design-system/layout.md: a paginated table that does not
-  start at 10 rows or lacks some of the sizes 5, 10, 25, 50 and 100, or that forgets the size
-  the user chose when the page opens again.
+  start at 10 rows or lacks some of the sizes 5, 10, 25, 50 and 100, that forgets the size the
+  user chose when the page opens again, or that stays on its page after a new size, a search or
+  a filter.
 - **Accessibility**, by the rules of
   https://nethesis.github.io/nebula-design-system/accessibility.md: form fields without a label,
   or a label linked to the wrong field (two fields with the same `id`); click handlers on
   elements that are not buttons or links, and links without an `href` (`NeLink` with only
   `@click`), which the keyboard cannot reach; focus rings removed without a replacement, or
   with a shade of the primary palette other than 300 in the dark theme, such as
-  `dark:focus:ring-primary-200`; an `aria-label` that replaces the visible text of a link or a button instead of containing it;
-  text dimmed with opacity (`text-gray-900/60`, `opacity-70`), except on disabled controls,
-  soft-deleted or turned-off items included (they take the tertiary neutral text and icon tokens and
-  a status); status shown by color alone; overlays built by hand instead of `NeModal` or
+  `dark:focus:ring-primary-200`; an `aria-label` that replaces the visible text of a link or a
+  button instead of containing it; text dimmed with opacity (`text-gray-900/60`, `opacity-70`),
+  except on disabled controls, soft-deleted or turned-off items included (they take the tertiary
+  neutral text and icon tokens and a status); status shown by color alone; overlays built by hand instead of `NeModal` or
   `NeSideDrawer`; a failed validation that does not move the focus to the first invalid field; a
   `lang` attribute that does not follow the interface language; a control shown only on hover
   that the keyboard cannot reveal, or whose action touch screens cannot reach anywhere else; an

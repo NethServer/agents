@@ -129,7 +129,9 @@ the JSON files with `jq`: a tool that summarizes a page loses the field names.
   `tailwind.config.js`) takes `wrap-break-word`, `shrink-0`, `grow`, `text-ellipsis`,
   `outline-hidden`, `shadow-xs` and `rounded-xs` where Tailwind 3 had `break-words`,
   `flex-shrink-0`, `flex-grow`, `overflow-ellipsis`, `outline-none`, `shadow-sm` and
-  `rounded-sm`, and an opacity modifier (`bg-gray-900/50`) instead of `bg-opacity-50`.
+  `rounded-sm`, and an opacity modifier (`bg-gray-900/50`) instead of `bg-opacity-50`. The
+  opacity classes do nothing in Tailwind 4, and `shadow-sm`, `rounded-sm` and `outline-none`
+  give another size or style there; the other Tailwind 3 names still work, but are deprecated.
 - Every user-facing string goes in the i18n files, written by the writing guidelines with the
   terms of the glossary. (`references/text.md`) This includes the props of `Ne*` components that
   end in `Label` (`clearSearchLabel`, `closeAriaLabel`, `noOptionsLabel`…): their defaults are
@@ -138,12 +140,12 @@ the JSON files with `jq`: a tool that summarizes a page loses the field names.
 - Interactive elements must work with the keyboard and keep a visible focus ring, the one of
   `foundations.json`: `focus-visible:ring-2 focus-visible:ring-primary-500`, shade 300 in the
   dark theme (`dark:focus-visible:ring-primary-300`). A click handler goes on a button or a
-  link, never on a `div`, a `span` or a table row, and a link (`NeLink`, `<a>`) needs an `href`: for an action, use `NeButton`. Form fields need a label.
-  A control that shows only on hover also shows with the focus, and its action is also where
-  touch screens reach it, such as the row menu. The other accessibility rules, such as no text
-  dimmed with opacity, no status shown by color alone, targets of at least 24 × 24 px and the
-  same result with every input, are in
-  https://nethesis.github.io/nebula-design-system/accessibility.md.
+  link, never on a `div`, a `span` or a table row, and a link (`NeLink`, `<a>`) needs an
+  `href`: for an action, use `NeButton`. Form fields need a label. A control that shows only on
+  hover also shows with the focus, and its action is also where touch screens reach it, such as
+  the row menu. The other accessibility rules, such as no text dimmed with opacity, no status
+  shown by color alone, targets of at least 24 × 24 px and the same result with every input,
+  are in https://nethesis.github.io/nebula-design-system/accessibility.md.
 
 ## Before you finish
 
