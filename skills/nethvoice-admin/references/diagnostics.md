@@ -57,7 +57,7 @@ Read `sensitive-data.md` before collecting communications evidence. Stay passive
    ```
 
    Redact before sharing. Do not widen the window merely because the first query is empty.
-7. Request approval before an active SIP/TLS/RTP test, call, trace, packet capture, debug toggle, browser automation that places calls, or reproduction that affects a real endpoint.
+7. Check that authorization covers the target and operation before an active SIP/TLS/RTP test, call, trace, packet capture, debug toggle, browser automation that places calls, or reproduction that affects a real endpoint.
 
 ## Registration and contacts
 
