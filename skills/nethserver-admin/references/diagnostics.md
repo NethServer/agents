@@ -29,27 +29,49 @@ If the incident has already passed and the Metrics module is installed, use
 its Prometheus history to compare the affected window with a baseline before
 and after it. Resolve the module ID and node from `api-cli run
 list-installed-modules`. Metrics runs on the cluster leader. On that node,
-confirm the Prometheus container is running in the module's Podman context.
-The commands below use `metrics1` as an example.
+confirm the Prometheus container is running, then open a Bash shell in the
+module state directory. Substitute the discovered instance ID for `metrics1`.
 
 ```bash
 runagent -m metrics1 podman ps --filter name=prometheus
+runagent -m metrics1 bash
 ```
 
-Prometheus uses host networking and listens on `127.0.0.1:9091` on the
-leader. Its local API uses the configured `PROMETHEUS_PATH` prefix. Read
-only that variable. If the lookup fails, resolve the module context before
-querying. Keep the path and full URL out of the incident report.
+Run the following examples in that shell. Authenticated Metrics serves
+Prometheus at the root of `127.0.0.1:9091` and keeps its credentials in
+`basic_auth.json`. Legacy installations use the optional `PROMETHEUS_PATH`
+prefix. The helper passes credentials directly to curl on standard input.
+Keep the legacy path and full URL out of incident reports.
 
 ```bash
-prom_path=$(runagent -m metrics1 sh -c 'printf "%s" "${PROMETHEUS_PATH:-}"')
-prom_url="http://127.0.0.1:9091${prom_path:+/${prom_path}}"
+set -o pipefail
+prom_get() {
+    local base=http://127.0.0.1:9091 endpoint=$1
+    shift
+    if [[ -e basic_auth.json ]]; then
+        jq -er 'select([.username, .password] | all(type == "string" and length > 0))
+            | "user = " + ((.username + ":" + .password) | @json)' basic_auth.json 2>/dev/null |
+            curl -q -gfsSG --noproxy '*' --config - "$base/$endpoint" "$@" || {
+                echo 'Check the Prometheus credentials and local listener' >&2
+                return 1
+            }
+    else
+        local prefix=${PROMETHEUS_PATH#/}
+        curl -q -gfsSG --noproxy '*' "$base${prefix:+/${prefix%/}}/$endpoint" "$@"
+    fi
+}
 
-curl -fsS "$prom_url/metrics" | grep '^prometheus_tsdb_lowest_timestamp_seconds '
-runagent -m metrics1 podman exec prometheus promtool query instant "$prom_url" 'count by (job) (up)'
-runagent -m metrics1 podman exec prometheus promtool query instant "$prom_url" 'count by (node, device) (node_disk_io_time_seconds_total)'
-runagent -m metrics1 podman exec prometheus promtool query instant "$prom_url" 'count by (node, module, container, device) (ns8_container_blkio_bytes_total{op="read"})'
+result='select(.status == "success") | .data.result | arrays'
+
+prom_get metrics | grep '^prometheus_tsdb_lowest_timestamp_seconds ' &&
+prom_get api/v1/query --data-urlencode 'query=count by (job) (up)' | jq -e "$result" &&
+prom_get api/v1/query --data-urlencode 'query=count by (node, device) (node_disk_io_time_seconds_total)' | jq -e "$result" &&
+prom_get api/v1/query --data-urlencode 'query=count by (node, module, container, device) (ns8_container_blkio_bytes_total{op="read"})' | jq -e "$result"
 ```
+
+An unreadable credential file or HTTP 401 is an access failure. Stop and
+check the module context. A successful query with an empty result means
+there are no matching samples.
 
 Compare the oldest stored timestamp (Unix seconds) with the incident and
 baseline. Prometheus retains 15 days by default. History on the current
@@ -63,12 +85,14 @@ container and device labels in the examples below. Choose one device layer
 to avoid counting the same I/O at the physical disk and its logical volume.
 
 ```bash
-runagent -m metrics1 podman exec prometheus promtool query range --start=2026-01-01T10:00:00Z --end=2026-01-01T11:00:00Z --step=60s "$prom_url" '100 * rate(node_disk_io_time_seconds_total{node="2",device="sda"}[3m])'
-runagent -m metrics1 podman exec prometheus promtool query range --start=2026-01-01T10:00:00Z --end=2026-01-01T11:00:00Z --step=60s "$prom_url" 'rate(ns8_container_blkio_bytes_total{node="2",module="example1",container="mariadb",device="sda",op="read"}[3m])/1048576'
+window=(--data-urlencode 'start=2026-01-01T10:00:00Z' --data-urlencode 'end=2026-01-01T11:00:00Z' --data-urlencode 'step=60s')
+prom_get api/v1/query_range "${window[@]}" --data-urlencode 'query=100 * rate(node_disk_io_time_seconds_total{node="2",device="sda"}[3m])' | jq -e "$result" &&
+prom_get api/v1/query_range "${window[@]}" --data-urlencode 'query=rate(ns8_container_blkio_bytes_total{node="2",module="example1",container="mariadb",device="sda",op="read"}[3m])/1048576' | jq -e "$result"
 ```
 
 The first query shows disk busy time in percent and the second shows
-container reads in MiB/s. Correlate the metrics with access or service logs.
+container reads in MiB/s. Leave the Metrics shell with `exit` and correlate
+the metrics with access or service logs.
 If Metrics or the relevant series are unavailable, continue with logs and
 the available host diagnostics.
 
