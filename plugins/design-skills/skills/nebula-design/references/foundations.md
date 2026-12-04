@@ -30,8 +30,6 @@ Figma variables are updated, `site/colors.md` still has the old descriptions unt
 - L2 invert `bg-white dark:bg-gray-950`: alternative content on L1, such as cards (`NeCard` default) and the empty states of the Storybook patterns
 - L3 `bg-gray-200 dark:bg-gray-700`: content on L2; L4 `bg-gray-300 dark:bg-gray-600`: content on L3
 
-Two site pages still call the background of cards `Elevation/L0`: the empty state on the page in `site/loading-and-errors.md` and the card backgrounds in `site/accessibility.md`. L0 and L2 invert have the same colors, so the result is the same: in a mockup, give cards and the empty state on the page L2 invert, and read the `Elevation/L0` card background of these pages as L2 invert.
-
 ## Icons in mockups
 
 **Where to take them:** from the Nebula Design System artifact, `project/assets/icons/icon-data.js` (Solid, Light and Nethesis custom icons as SVG, names in PascalCase, Light variants ending in `Light`: `block-brick-fire` → `BlockBrickFire`, inactive sidebar `HouseLight`), or the `Icon` component of its bundle. Never placeholders, never Font Awesome from the internet (it lacks the Light and custom icons).

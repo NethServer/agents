@@ -17,7 +17,7 @@ Source: the Nebula Design System Figma file (`ZRZzzlqb9GfB9Xdz6iGufh`), read on 
 ## 1. Rules for every component
 
 - **Draw only what is visible by default.** Boolean properties that are off by default (e.g. the resize control of the sidebar, "Show 4/5" options of Radio selection, "Show helper", "Optional", "Info") are elements the team hasn't decided or doesn't want by default: don't draw them unless the designer asks.
-- Every interactive element has its **focus state** from Figma: focus ring 1 (2 px ring) on fields, focus ring 2 (2 px gap + 2 px ring) on buttons, radio, checkbox, toggle. Ring color = `Product Primary/<product>/Focus`: **light `primary-500`, dark `primary-300`** (so `focus-visible:ring-primary-500 dark:focus-visible:ring-primary-300`), as in `foundations.json`; the Figma token still has shade 200 in the dark theme, a known Figma error. Make sure no `dark:ring-*` class of the resting state overrides the focus color in dark mode.
+- Every interactive element has its **focus state** from Figma: focus ring 1 (2 px ring) on fields, focus ring 2 (2 px gap + 2 px ring) on buttons, radio, checkbox, toggle. Ring color = `Product Primary/<product>/Focus`: **light `primary-500`, dark `primary-300`** (so `focus-visible:ring-primary-500 dark:focus-visible:ring-primary-300`), as in `foundations.json`. Shade 200 was the Figma value; 300 is a compromise to match vue-components, which use 300. Make sure no `dark:ring-*` class of the resting state overrides the focus color in dark mode.
 - Hover, selected and disabled states come from the component's variants, never invented.
 
 ## 2. Side drawer (`NeSideDrawer`)
