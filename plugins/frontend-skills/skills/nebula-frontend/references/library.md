@@ -13,6 +13,9 @@ deprecations. This file adds what the design system needs.
   aria label, gets an English default written by the writing guidelines (`references/text.md`).
   Optional content, such as a title or a description, defaults to `''`.
 - **Compatibility**: add props, slots and events; do not rename or remove them.
+- **Focus ring**: the classes of `foundations.json`, with shade 300 in the dark theme
+  (`dark:focus-visible:ring-primary-300`). The few components that use another shade, such as
+  200 or 500, are wrong: don't copy them.
 - **Accessibility**: besides the keyboard and the focus ring, give dialogs a name and a
   description: the title in Headless UI's `DialogTitle`, as `NeModal` does, and the description in
   `DialogDescription`.
@@ -37,5 +40,5 @@ Then open each story you changed in the light and the dark theme, at desktop and
 (the story id ends the `link` of the story in `components.json`).
 
 `scripts/review-checks.sh` (`references/review.md`) recognizes the library from its
-`package.json`: it skips the check for raw elements, which the components are made of, and reads
-the `@deprecated` lines of `src`.
+`package.json`: it skips the checks for raw elements and date pickers, which the components are
+made of, and reads the `@deprecated` lines of `src`.

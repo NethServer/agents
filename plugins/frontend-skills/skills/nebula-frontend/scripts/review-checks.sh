@@ -39,6 +39,11 @@ library=false
 has_vc=false
 if [[ "$deps" == @nethesis/vue-components\ * ]]; then library=true; has_vc=true
 elif has @nethesis/vue-components; then has_vc=true; fi
+tailwind4=false
+if has @tailwindcss/vite || has @tailwindcss/postcss || has @tailwindcss/cli ||
+  jq -e '(.dependencies // {}) + (.devDependencies // {}) | .tailwindcss // "" | test("^[\\^~>=v ]*4")' package.json >/dev/null 2>&1; then
+  tailwind4=true
+fi
 if has @carbon/vue || has carbon-components || has carbon-components-vue || has @nethserver/ns8-ui-lib; then
   text_only=true
 fi
@@ -60,6 +65,7 @@ echo "# Review checks"
 echo "scope: ${scope[*]}"
 echo "project: $( $library && echo '@nethesis/vue-components' || { $has_vc && echo 'uses @nethesis/vue-components' || echo 'no @nethesis/vue-components'; })$( $text_only && echo ', text checks only')"
 echo "English i18n file: ${en:-not found}"
+echo "Tailwind CSS 4: $tailwind4"
 fetching=
 for lib in @pinia/colada @tanstack/vue-query; do
   has "$lib" && fetching+="${fetching:+, }$lib"
@@ -132,6 +138,19 @@ grep -rnE '#[0-9a-fA-F]{3,8}\b|rgba?\(|(bg|text|border|ring|fill|stroke)-\[#' "$
 section "styles outside Tailwind classes, and arbitrary values"
 grep -rnE '\bstyle=["{]|\b[a-z-]+-\[[0-9.]+(px|rem)\]' "${scope[@]}" "${views[@]}" | report
 
+# Only the Tailwind 3 names that mean nothing else in Tailwind 4: shadow-sm,
+# rounded-sm, outline-none and ring still exist there with another size or
+# meaning, so a match could not tell which one was meant. The opacity classes
+# are gone and do nothing; the other names still work as deprecated aliases.
+if $tailwind4; then
+  section "Tailwind 3 opacity classes, which do nothing in Tailwind 4: use an opacity modifier (bg-gray-900/50)"
+  grep -rnE '(^|[^a-z0-9-])(bg|text|border|divide|ring|placeholder)-opacity-[0-9]+([^a-z0-9-]|$)' "${scope[@]}" "${code[@]}" | report
+
+  section "Tailwind 3 class names that still work in Tailwind 4 but are deprecated: use shrink-*, grow-*, wrap-break-word, text-ellipsis, box-decoration-*"
+  grep -rnE '(^|[^a-z0-9-])(break-words|flex-(shrink|grow)(-[0-9]+)?|overflow-ellipsis|decoration-(slice|clone))([^a-z0-9-]|$)' "${scope[@]}" "${code[@]}" |
+    grep -vE 'flex-(shrink|grow)[[:space:]]*:' | report
+fi
+
 section "text dimmed with opacity (skips disabled controls and transitions; a soft-deleted or turned-off item is text, not a disabled control)"
 grep -rnE '\btext-[a-z]+-[0-9]+/[0-9]+|\bopacity-[0-9]+\b' "${scope[@]}" "${views[@]}" |
   grep -vE 'disabled|cursor-not-allowed|enter-|leave-' | report
@@ -191,11 +210,29 @@ grep -rlE '<NeBadge' "${scope[@]}" "${views[@]}" | while read -r f; do
     }' "$f"
 done | report
 
+# A class is matched when it has the dark and a focus variant, in any order,
+# such as dark:focus-visible:ring-primary-200 or focus:dark:ring-primary-200,
+# also with the important prefix of Tailwind 3 (dark:focus:!ring-primary-200).
+# -H keeps the file name when the scope is a single file.
+section "focus rings of the primary palette in the dark theme: use shade 300 (dark:focus-visible:ring-primary-300)"
+grep -rnHE 'ring-primary-[0-9]+' "${scope[@]}" "${views[@]}" |
+  perl -ne 'my ($loc) = /^([^:]+:\d+):/;
+    my @bad = grep { /(^|:)dark:/ && /focus/ && !/ring-primary-300$/ }
+      /([a-z:-]*:!?ring-primary-[0-9]+)\b/g;
+    print "$loc: @bad\n" if @bad' | report
+
 $has_vc || exit 0
 
 if ! $library; then
   section "raw elements that usually have a component"
   grep -rnE '<(button|input|select|textarea|table)\b' "${scope[@]}" "${views[@]}" | report
+
+  section "date pickers of other libraries and date or time inputs: use NeDatePicker, or NeDateRangeFilter for a table filter"
+  pickers='@vuepic/vue-datepicker|vue-datepicker|vue3-datepicker|vuejs-datepicker|v-calendar|flatpickr|vue-flatpickr-component'
+  {
+    for p in ${pickers//|/ }; do has "$p" && echo "package.json: $p"; done
+    grep -rnE "(from|import|require\()\s*['\"]($pickers)(/[^'\"]*)?['\"]|type=['\"](date|time|datetime-local|month|week)['\"]" "${scope[@]}" "${code[@]}"
+  } | report
 fi
 
 section "deprecated components, from components.json"

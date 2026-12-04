@@ -42,15 +42,13 @@ Then read the source of the file (second column). These are the files the site i
 | https://nethesis.github.io/nebula-design-system/icons.json | `nebula-design-system/icons.yaml` (+ list below) | Meaning → icon, icons to avoid, sidebar icons, custom icons without a meaning | `site/icons.md` |
 | https://nethesis.github.io/nebula-design-system/colors.json | `nebula-design-system/data/colors.json` | Semantic color tokens with Tailwind classes, both themes | `site/colors.md` |
 | https://nethesis.github.io/nebula-design-system/foundations.json | `nebula-design-system/src/foundations.ts` | Typography, icon sizes, spacing, radius, focus ring, elevation, shadow | `site/foundations.md` |
-| https://nethesis.github.io/nebula-design-system/accessibility.md | `nebula-design-system/content/accessibility.md` | Contrast, color, keyboard, focus, screen readers | `site/accessibility.md` |
+| https://nethesis.github.io/nebula-design-system/accessibility.md | `nebula-design-system/content/accessibility.md` | Contrast, color, keyboard, focus, pointer and touch, screen readers | `site/accessibility.md` |
 | https://nethesis.github.io/nebula-design-system/introduction.md | `nebula-design-system/content/introduction.md` | What NDS is made of; how it applies to NethServer 8 | `site/introduction.md` |
 | https://nethesis.github.io/vue-components/components.json | `vue-components/src/components/*.vue` and `vue-components/stories/*.stories.ts` (patterns: `stories/Pattern*.stories.ts`) | What each Ne* component and pattern is for, deprecated → replacement | `site/components-index.md` |
 
 The hand-written files in `references/` still name these sources as `site/<name>`: whenever you meet one of those names, read the file of the same row.
 
-**Custom icons without a meaning.** `icons.json` lists them in `customIconsWithoutMeaning`, computed by the site from the icon packages, so `icons.yaml` doesn't have them. When you read from the repo, use this list (as of 2026-11-16; the live file wins when you can read it, and if it differs tell the designer this list needs updating):
-- ns-solid: `ai-spark`, `arrows-repeat`, `broken-repeat`, `buildings`, `child-task`, `circle-completing`, `close`, `display-slash`, `double-exclamation`, `ear-listen`, `elaborate`, `grid-round`, `hangup`, `open`, `parent-task`, `shorten`, `sum`, `traffic-cone`
-- ns-light: `calendar-day`, `clipboard-list`, `cloud`, `credit-card`, `envelope`, `message`, `office-phone`, `route`, `star`, `wrench`
+**Custom icons without a meaning.** `icons.json` lists them in `customIconsWithoutMeaning`, computed by the site from the icon packages, so `icons.yaml` doesn't have them. When you read from the repo, a custom icon has a meaning only when an `icons.yaml` entry uses it: an ns-solid or ns-brands icon as its `icon` with that `pack`, an ns-light icon as the `icon` of a sidebar entry or of an entry with `light: true`. Every other icon of the packages, listed in the Custom icons section of the Iconography page, has no meaning yet.
 
 How to read well:
 - Read only the files the task needs, once per conversation, and reuse what you read. Copy needs the writing guidelines and the glossary; icons need the icon dictionary; colors need the colors (and the foundations for focus ring and elevation).
@@ -69,8 +67,7 @@ Decisions of the UX team that are already valid but not yet published on the sit
 | **Custom icons without an agreed meaning are proposed, not avoided**: when a meaning has no icon, propose to the designer both the fitting Nethesis custom icons of the `customIconsWithoutMeaning` list in `icons.json` and a free Font Awesome Solid icon; the designer chooses, then the meaning is added to the dictionary. Never use one without asking. | "Do not use the custom icons listed in customIconsWithoutMeaning" | `foundations.md` "Icons"; `components.md` §11; workflow step 4 |
 | **Status = icon + label, never a badge** (Nebula Figma) | site accessibility "A badge that says Expired"; `NeBadgeV2` described for statuses | `components.md` §1, §4; `patterns.md` §1 |
 | **Italian of `Something went wrong.` = `Qualcosa è andato storto.`** | no Italian given | Italian translations |
-| **Focus ring in the dark theme = `primary-200`** (token `Product Primary/<product>/Focus` dark) | `foundations.json` gives `ring-primary-500` for both themes | `foundations.md`; `figma-components.md` §1 |
-| **Elevation meanings** (Figma variables updated, site colors not re-exported yet): L0 main surfaces such as sidebar and top bar; L1 page and drawer background; L2 content on L1; L2 invert alternative content on L1 (cards); L3 content on L2; L4 content on L3. | old token descriptions in `colors.json` | `foundations.md` "Choosing colors" |
+| **Elevation meanings** (Figma variables updated, site colors not re-exported yet): L0 main surfaces such as sidebar and top bar; L1 page and drawer background; L2 content on L1; L2 invert alternative content on L1 (cards); L3 content on L2; L4 content on L3. | old token descriptions in `colors.json` | `foundations.md` "Surfaces by elevation" |
 
 Team rules from the Nebula Figma file that the site doesn't cover (not inconsistencies): kebab trigger = Icon button Tertiary (primary color), danger items last after a divider; table body cells Text/Secondary neutral Regular, headers Text/Primary neutral; empty states with a Solid icon and almost always a description (optional on the site, strongly recommended by the team); radio buttons always vertical; row action `Edit` (details in the edit drawer) with the name not clickable, `Details` only for a dedicated page. They are in `components.md` and `patterns.md`.
 
@@ -111,10 +108,10 @@ Read what the task needs; don't load everything up front. "live" files are read 
 | live `writing-guidelines.md` | Any time you write, change or review user-facing text (English and Italian). |
 | live `glossary.json` | Choosing the word for an action or object, terms to avoid, Italian translations, product names. |
 | live `icons.json` | Choosing any icon: meaning → icon, icons to avoid, sidebar and custom icons. |
-| `references/foundations.md` | Using colors, surfaces and icons in a mockup; pending decisions on elevation and focus. |
+| `references/foundations.md` | Using colors, surfaces and icons in a mockup; pending decision on elevation. |
 | live `colors.json` | Exact semantic token and Tailwind classes for a color. |
 | live `foundations.json` | Exact typography, icon sizes, spacing, radius, focus ring, elevation, shadow values. |
-| live `accessibility.md` | Contrast, color, keyboard, focus, screen readers. |
+| live `accessibility.md` | Contrast, color, keyboard, focus, pointer and touch, screen readers. |
 | live `components.json` (vue-components) | What each Ne* component and pattern is for, deprecated → replacement, Storybook links. |
 | `vue-components/src/components/<Name>.vue` (repo) | Exact props/emits/slots of a Ne* component, only when the design depends on them. |
 | `references/figma-components.md` | Before drawing any component: specs read from the Nebula Figma file (side drawer, text input, radio, icon button, sidebar), focus rules, how to read a component that isn't there. |

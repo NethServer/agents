@@ -45,13 +45,20 @@ import { useI18n } from 'vue-i18n'
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { fas } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { NeButton, NeHeading, NeInlineNotification, NeLink } from '@nethesis/vue-components'
+import {
+  NeButton,
+  NeEmptyState,
+  NeHeading,
+  NeInlineNotification,
+  NeLink,
+  NeSpinner
+} from '@nethesis/vue-components'
 
 library.add(fas)
 
 type Customer = { id: string; name: string; vat: string; systems: number; archived: boolean }
 
-defineProps<{ customers: Customer[]; error?: Error }>()
+defineProps<{ customers: Customer[]; error?: Error; updating?: boolean }>()
 const emit = defineEmits<{
   open: [id: string]
   edit: [id: string]
@@ -63,16 +70,19 @@ const { t } = useI18n()
 
 <template>
   <div>
-    <NeHeading tag="h3" class="mb-4 font-bold">{{ t('customers.title') }}</NeHeading>
+    <div class="mb-4 flex items-center gap-2">
+      <NeHeading tag="h3" class="font-bold">{{ t('customers.title') }}</NeHeading>
+      <NeSpinner v-if="updating" size="4" />
+    </div>
     <NeInlineNotification
       v-if="error"
       kind="error"
       :title="t('customers.cannot_retrieve_customers')"
       :description="error.message"
     />
-    <p v-if="!customers.length" class="text-sm">No customers found</p>
+    <NeEmptyState v-if="!customers.length" title="No customers found" />
     <table v-else class="w-full text-sm">
-      <thead>
+      <thead class="bg-gray-100 bg-opacity-50">
         <tr>
           <th>{{ t('customers.name') }}</th>
           <th>{{ t('customers.vat_number') }}</th>
@@ -94,6 +104,7 @@ const { t } = useI18n()
             <router-link
               :to="`/customers/${customer.id}/systems`"
               :aria-label="t('customers.show_systems', { name: customer.name })"
+              class="focus-visible:ring-2 focus-visible:ring-primary-500 dark:focus-visible:ring-primary-200"
               @click.stop
             >
               {{ customer.systems }}
