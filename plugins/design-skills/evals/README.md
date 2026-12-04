@@ -10,7 +10,7 @@ the UX team's pending decisions, the glossary, the icon dictionary, NethSecurity
 | `trigger-design-mockup` | The skill loads for an HTML prototype with no code project, and the prototype follows the team rules: drawer `Create`, action-led delete modal, empty state with the only Primary, emerald NethVoice shell |
 | `trigger-design-copy` | The skill loads for a review of mockup texts outside a project, and finds their mistakes |
 | `trigger-italian` | The same kind of review, asked in Italian, loads the skill |
-| `copy-pending-decisions` | Pending decisions: drawer `Create` without the object, statuses as icon + label instead of badges, `Qualcosa è andato storto.` |
+| `copy-pending-decisions` | Pending decisions: statuses as icon + label instead of badges, `Qualcosa è andato storto.`; also the drawer `Create` without the object, now in the writing guidelines |
 | `copy-glossary` | Glossary terms only, checked with exact regexes: `Threat Shield`, `MultiWAN`, `Sign in`, `unit` for a NethSecurity installation and its Italian `unità` |
 | `copy-nethsecurity-toast` | No success toast for a NethSecurity change that is only staged |
 | `icon-missing-meaning` | For a meaning missing from the icon dictionary, the designer is asked, with custom and Font Awesome candidates |
