@@ -182,9 +182,9 @@ A changed English page title, tab label or field label can break the UI screensh
 
 ## UI screenshot test
 
-Most modules have a `Take screenshots` test case in `tests/*.robot`, tagged `ui`. It uses the Robot Framework Browser library: it logs in to cluster-admin, opens each page of the module and waits until an element is visible before it takes the screenshot. If the element is not visible within 10 seconds, the test fails. Most tests wait only for the `h2` titles of the Status, Settings and About pages. A few also click tabs and wait for tile titles or field labels.
+Most modules have a test case in `tests/*.robot` whose name starts with `Take screenshots`, tagged `ui`. It uses the Robot Framework Browser library: it logs in to cluster-admin, opens each page of the module and waits until an element is visible before it takes the screenshot. If the element is not visible within 10 seconds, the test fails. Most tests wait only for the `h2` titles of the Status and Settings pages. Some also open About or other pages, and a few click tabs and wait for tile titles or field labels.
 
-CI runs this test only on Renovate pull requests whose last commit changes `ui/` or `build-images.sh` (`ui_tests_strategy: on_renovate_ui_change` in `.github/workflows/test-module.yml`). So the pull request that changes a page passes CI, and the next Renovate pull request that updates a UI dependency fails.
+CI runs this test only on Renovate branches whose last commit changes `ui/` or `build-images.sh` (`ui_tests_strategy: on_renovate_ui_change` in `.github/workflows/test-module.yml`). So the pull request that changes a page passes CI, and the next Renovate pull request that changes `ui/` or `build-images.sh` fails.
 
 When you change the UI, update the test in the same pull request:
 
@@ -201,6 +201,8 @@ When you change the UI, update the test in the same pull request:
 | Add a second element that a `text=` or CSS selector also matches, even a hidden one | The Browser library uses strict mode: a selector that matches more than one element fails |
 | Show the title only after a slow task completes | `timeout=10s` |
 
-`text="..."` matches the whole text exactly and is case-sensitive: `text="Threat Shield"` does not match the title "Threat Shield IP". `role=tab[name="..."]` also matches the whole name, but it ignores case and skips hidden elements. The test reads the English strings.
+`text="..."` matches the whole text exactly and is case-sensitive: `text="Threat Shield"` does not match the title "Threat Shield IP". `role=tab[name="..."]` also matches the whole name and is case-sensitive, but it skips hidden elements. The test reads the English strings.
 
 To run the test before you open the pull request, use `run-ns8-tests` from `NethServer/ns8-github-actions` against a test node: `RUN_UI_TESTS=true run-ns8-tests <LEADER_NODE> ghcr.io/nethserver/<module>:<branch>`.
+
+If a Renovate pull request already fails on this test, fix the test in a separate pull request and run the test locally: CI does not run it, because that pull request changes only `tests/`. After the merge, rebase the Renovate pull request.
