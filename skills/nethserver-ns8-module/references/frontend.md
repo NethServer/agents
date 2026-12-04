@@ -178,3 +178,31 @@ Live examples of most components: `https://nethserver.github.io/ns8-ui-lib/` (St
 **ONLY edit `ui/public/i18n/en/translation.json`.**
 All other language files (`fr/`, `it/`, `de/`, etc.) come from Weblate. Never touch them manually.
 If you add or rename a key, add/rename it in `en/translation.json` only. Do NOT create or modify any other `translation.json`.
+A changed English page title, tab label or field label can break the UI screenshot test: see the next section.
+
+## UI screenshot test
+
+Most modules have a `Take screenshots` test case in `tests/*.robot`, tagged `ui`. It uses the Robot Framework Browser library: it logs in to cluster-admin, opens each page of the module and waits for a visible element before each screenshot. If the element does not appear in 10 seconds, the test fails.
+
+CI runs this test only on Renovate pull requests that change `ui/` or `build-images.sh` (`ui_tests_strategy: on_renovate_ui_change` in `.github/workflows/test-module.yml`). The check compares only the last commit of the branch. So the pull request that changes a page passes CI, and the next Renovate pull request that updates a UI dependency fails.
+
+When you change the UI, update the test in the same pull request:
+
+1. Search `tests/` for each route, English text and label that you change.
+2. Change every match to the new value.
+3. For a new page or tab, add a step with its own screenshot. Keep the screenshot numbers in sequence.
+
+| UI change | Test line it breaks |
+|---|---|
+| Rename or remove a route in `ui/src/router/index.js`. A redirect from the old route does not help: the test waits for the old title. | `Go To https://${NODE_ADDR}/cluster-admin/#/apps/${module_id}?page=<route>` |
+| Change the English page title in `ui/public/i18n/en/translation.json`, or put the title in an element other than `h2` | `Wait For Elements State iframe >>> h2 >> text="<title>"` |
+| Rename or remove a tab, or move tabs to another page | `Click iframe >>> role=tab[name="<tab label>"]` |
+| Change which tab opens first | The wait after `Go To` finds the element of the old first tab hidden |
+| Change the text or the heading level of a tile title, or the text of a field label | `iframe >>> h4 >> text="<title>"`, `iframe >>> text="<label>"` |
+| Change the `aria-label` of a button | `button[aria-label="<label>"]` |
+| Add a second element that matches the same selector, also a hidden one | The Browser library runs in strict mode and fails when a selector matches more than one element |
+| Show the title only after a slow task completes | `timeout=10s` |
+
+`text="..."` matches the whole text exactly and is case-sensitive: `text="Threat Shield"` does not match a title "Threat Shield IP". The test reads the English strings.
+
+To run the test before you open the pull request, use `run-ns8-tests` from `NethServer/ns8-github-actions` against a test node: `RUN_UI_TESTS=true run-ns8-tests <LEADER_NODE> ghcr.io/nethserver/<module>:<branch>`.

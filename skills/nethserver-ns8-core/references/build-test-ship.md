@@ -31,6 +31,33 @@ already provisioned.
 Shell code must pass `shellcheck`. There is no Python linter configuration in the
 repository; follow the style of the surrounding action scripts.
 
+## UI screenshot test
+
+`core/tests/10__cluster_sanity/35__ui.robot` takes screenshots of the core pages. It
+is tagged `ui` and uses the Robot Framework Browser library: it waits for a visible
+element before each screenshot and fails after 10 seconds.
+
+CI runs it only on Renovate pull requests that change `core/ui/` or
+`core/build-image.sh` (`ui_tests_strategy: on_renovate_ui_change` in
+`.github/workflows/tests.yml`). So the pull request that changes a page passes CI, and
+the next Renovate pull request that updates a UI dependency fails.
+
+| Core UI element | Selector in the test |
+|---|---|
+| Login page: field labels "Username" and "Password", buttons "Continue" and "Log in" | `Fill Text text="Username"`, `Click button >> text="Continue"` |
+| The element shown after the login | `css=#main-content` |
+| The `h2` page titles "Cluster status", "Nodes", "Software center" | `h2 >> text="Cluster status"` |
+| The `aria-label` of the application launcher button | `button[aria-label="Application launcher"]` |
+
+When you change one of these elements, update the test in the same pull request.
+`text="..."` matches the whole text exactly and is case-sensitive, and the test reads
+the English strings. To run it before you open the pull request, use loop 3 above
+with `RUN_UI_TESTS=true`.
+
+The module tests copy the login keyword of this test (`Login to cluster-admin`). A
+change to the login page or to `#main-content` also breaks them: find them with
+`gh search code --owner NethServer '"Log in"' --extension robot`.
+
 ## Iterating against a test node
 
 This concerns the backend. The UI has its own live loop, in `references/core-ui.md`.

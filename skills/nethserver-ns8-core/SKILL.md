@@ -1,6 +1,6 @@
 ---
 name: nethserver-ns8-core
-description: 'Use when working in NethServer/ns8-core — core/agent/, core/api-server/, core/api-moduled/, core/imageroot/, core/ui/, core/tests/, update-core.d/. Read it before searching the tree by hand: cluster and node actions, events, the Go builds, the core UI, the test loops, update-core hooks. Also use on core symptoms: a core UI page that hangs or loads slowly, a cluster task that never completes, an action step that halts the steps after it, a Go build that fails on a second func main, an update-core hook that runs without effect, app versions missing from the software center. Not for ns8-* modules (use nethserver-ns8-module) or live clusters (nethserver-admin).'
+description: 'Use when working in NethServer/ns8-core — core/agent/, core/api-server/, core/api-moduled/, core/imageroot/, core/ui/, core/tests/, update-core.d/. Read it before searching the tree by hand: cluster and node actions, events, the Go builds, the core UI, the test loops, update-core hooks. Also use on core symptoms: a core UI page that hangs or loads slowly, a cluster task that never completes, an action step that halts the steps after it, a Go build that fails on a second func main, an update-core hook that runs without effect, app versions missing from the software center, a UI screenshot test that fails on a Renovate pull request. Not for ns8-* modules (use nethserver-ns8-module) or live clusters (nethserver-admin).'
 ---
 
 # NethServer 8 core development
@@ -31,7 +31,7 @@ nothing and tells you it moved.
 | Redis key ownership and pub/sub channels, role grants, where cluster and node actions and event handlers live, the inherited module actions, writing an action step (stdout/stderr, `agent.set_status`, `agent.assert_exp`, exit codes, `agent.tasks` entry points, secret masking), the `agent`/`cluster`/`node` Python packages, agent identity and `AGENT_BASEACTIONS_DIR` | `references/actions-and-agent-sdk.md` |
 | Calling an action from a UI (`createClusterTask`, `createNodeTask`, `createModuleTaskForApp`, the `ForApp` suffix, `taskData`), Vue 2 / Carbon v10 / Vue CLI 4 generations, `@nethserver/ns8-ui-lib` versions and local tarball testing, `core.css` shipped to every module UI, build constraints, running the dev server against a real node | `references/core-ui.md` |
 | api-server authentication, action-based authorization, audit log, Melody WebSocket bridge, api-moduled — where `core/api-server/AGENTS.md` answers, and the four things it does not: the `TODO` on the GET bypass, the `/api/2FA` exemptions, grants re-read on every request, `melody.New()` left unconfigured | `references/api-server.md` |
-| The three test loops and their cost, `run-ns8-tests`, Robot suite layout, `shellcheck`, building an image and pointing a test node at it, `cluster/override/modules`, `update-core` stages and its three hook directories, `runagent` and the cluster-wide CLI helpers | `references/build-test-ship.md` |
+| The three test loops and their cost, `run-ns8-tests`, Robot suite layout, `shellcheck`, building an image and pointing a test node at it, `cluster/override/modules`, `update-core` stages and its three hook directories, `runagent` and the cluster-wide CLI helpers, the UI screenshot test and the core UI changes that break it | `references/build-test-ship.md` |
 
 ## Always applies
 
@@ -55,6 +55,11 @@ nothing and tells you it moved.
 - An image never migrates an installed cluster. A change needing migration also needs
   an idempotent script in the matching `update-core` hook directory — and a hook
   without the executable bit is skipped with only a debug-level message.
+  (`references/build-test-ship.md`)
+- A core UI change to a page title, a label or the login page must update the
+  screenshot test `core/tests/10__cluster_sanity/35__ui.robot` in the same pull
+  request. CI runs it only on Renovate pull requests, so the pull request that breaks
+  it stays green. The login page labels are also used by the module tests.
   (`references/build-test-ship.md`)
 - `go build .` does not build api-server: `api-server-logs.go` is a second `func main`
   in the same package directory, so build it as `go build api-server.go`. The three Go
