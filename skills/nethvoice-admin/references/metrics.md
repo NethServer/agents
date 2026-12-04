@@ -42,7 +42,9 @@ Both examples use synthetic IDs and the verified node-exported `target_type="nod
 sum(increase(asterisk_calls_sum{node="7",target_type="node",module_id="nethvoice1"}[15m]))
 ```
 
-Each value estimates processed calls in the trailing 15 minutes. Adjacent windows overlap. For one incident total, evaluate once at the end with the range equal to the incident duration. To compare concurrent work, use the same scope and interval with `sum` of `asterisk_calls_count` or `asterisk_channels_count` directly. Treat all three as unavailable for gaps or stale exports. Use independent current-state evidence before any active-call safety decision.
+Each value estimates processed calls in the trailing 15 minutes. Adjacent windows overlap. For an incident total, compare the counter from the last fresh export at or before the start with the first fresh export at or after the end. Use the same PBX, check coverage and resets against Asterisk uptime, and report the difference with the export-to-export interval it covers. Calls from a short incident can first appear in the export after it ends. If a boundary export is missing or a reset makes the comparison unreliable, report the total as unavailable.
+
+To compare concurrent work, use the same scope and interval with `sum` of `asterisk_calls_count` or `asterisk_channels_count` directly. Flag gaps and stale exports. Use independent current-state evidence before any active-call safety decision.
 
 ### Affected proxy trunks
 
@@ -50,4 +52,6 @@ Each value estimates processed calls in the trailing 15 minutes. Adjacent window
 sum(nethvoice_proxy_trunk_registration_status_code{node="7",target_type="node",module_id="nethvoice-proxy1",nethvoice="nethvoice1"} >= bool 300)
 ```
 
-This counts observed REGISTER series in rejection or timeout at each step. For OPTIONS, use the same selector with `nethvoice_proxy_trunk_options_status_code` and `== bool 408`. For each check, use `count` of the same scoped metric without the comparison for its observed denominator. Report the two checks separately. A measured zero can mean all observed series were clear. An empty result or failed collector leaves coverage unknown. Avoid adding zero defaults or treating the sum of both checks as a count of distinct trunks.
+This counts observed REGISTER series in rejection or timeout at each step. For OPTIONS, use the same selector with `nethvoice_proxy_trunk_options_status_code` and `== bool 408`. For each check, use `count` of the same scoped metric without the comparison for its observed denominator. Report the two checks separately. A measured zero means no failure codes in the retained observations. An empty result or failed collector leaves coverage unknown. Avoid adding zero defaults or treating the sum of both checks as a count of distinct trunks.
+
+A fresh export can carry an old SIP result. Proxy 1.8.0 retains REGISTER results for up to 25 hours and OPTIONS results for up to one hour. Some failure codes expire after 15 minutes. Check whether the denominator shrank when the failure count fell. Confirm recovery with a later successful SIP observation for the affected trunk. If that evidence is unavailable, report recovery as unverified. Keep trunk identifiers out of the results and report. [Proxy result retention](https://github.com/nethesis/ns8-nethvoice-proxy/blob/1.8.0/README.md#L150-L181)

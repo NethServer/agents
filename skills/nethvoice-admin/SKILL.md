@@ -11,11 +11,13 @@ metadata:
 
 # NethVoice production administration
 
-Use this skill as the NethVoice layer on top of `nethserver-admin`. Read only the references needed for the incident.
+Read only the references needed for the incident.
 
 ## Foundation gate
 
-Before SSH, shell, `api-cli`, `runagent`, or any NS8 operation:
+For read-only Pointer queries, confirm the user has authorized the SOS session for the named target and follow the [metrics reference](references/metrics.md#bounded-pointer-queries).
+
+Before direct NS8 operations via SSH, shell, `api-cli`, or `runagent`, or before making changes to NS8:
 
 1. Activate `nethserver-admin` and follow its target, access, action-discovery, logging, and post-change rules.
 2. If `nethserver-admin` is unavailable or cannot be loaded, stop safely. Report that the required NS8 operations layer is missing; do not improvise commands from this skill.
