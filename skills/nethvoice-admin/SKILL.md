@@ -51,6 +51,7 @@ When the user identifies an isolated test instance in the request or in their wo
 | --- | --- |
 | Components, node-local proxy topology, dependencies, dynamic ports, routes, certificates, expected and conditional services | `references/architecture.md` |
 | Symptom-led diagnosis for registration, trunks, calls, audio/RTP, WebRTC, CTI, Janus, Tancredi, reports, Satellite, LDAP, databases, certificates, or NAT; bounded logs | `references/diagnostics.md` |
+| Historical PBX activity, service and collector health, and proxy trunk status in Prometheus | [Metrics](references/metrics.md) |
 | Configuration, upgrade, backup/restore, certificate or service recovery, rollback, active-call gates, and all break-glass work | `references/repair-and-lifecycle.md` |
 | Any logs, databases, traces, recordings, transcripts, credentials, API keys, integrations, or customer-identifying evidence | `references/sensitive-data.md` |
 | Authorized development/testing only: real SIP clients, manual answer, no-answer, busy, queue routing assertions, fixture lifecycle and JSON reports | `references/automated-sip-tests.md` |
