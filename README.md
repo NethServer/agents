@@ -19,6 +19,7 @@ pick it automatically:
 - `nethserver-ns8-core` — navigate and modify the ns8-core platform repository itself
 - `nethserver-ns8-module` — develop and review NS8 modules (backend + frontend conventions)
 - `nethserver-pr` — create and manage pull requests
+- [`repository-review`](skills/repository-review/SKILL.md) — coordinate a shared repository review in `REVIEW_REPORT.md` and track each finding through its fix PR
 - `nethserver-release` — create module and package releases following semver
 - `nethvoice-release` — release a NethVoice milestone: ns8-nethvoice, ns8-nethvoice-proxy and NethLink, issue closing and testing cleanup
 - `conventional-commit` — conventional commit messages with intelligent staging

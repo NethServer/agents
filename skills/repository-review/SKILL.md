@@ -1,0 +1,45 @@
+---
+name: repository-review
+description: Use when starting or continuing a shared repository review tracked in REVIEW_REPORT.md, addressing its findings, or reconciling its linked fix PRs. Ordinary single-PR reviews use the project's PR review workflow.
+---
+
+# Repository review
+
+The team shares one writable branch and one report-only PR against the target branch. `REVIEW_REPORT.md` on that branch is the work queue. Each fix gets its own PR against the target. Keep the report PR open through remediation.
+
+## Find or start the review
+
+1. Identify the repository and target branch (default to the remote's default branch). Fetch the remote and look up open report PRs against that target. Read the report at the PR head, even if a copy exists on the target. If several reviews match, use the requested PR or clarify which one to resume.
+2. With no open PR, inspect the target's root for `REVIEW_REPORT.md` and check for a published review branch whose PR creation was interrupted. Recover an unfinished round from its existing inventory. If history is ambiguous (for example, someone deliberately closed an unfinished report PR), clarify before reopening or replacing it. With no active round, a request to continue, address findings, or reconcile returns the last outcome or reports that no inventory exists. On an explicit new review, preserve completed reviews and append a dated section.
+3. For a new review, start from the fetched target tip in a clean worktree. Record its full commit SHA. Inspect that tree and map the requested scope into independently claimable areas with stable IDs and concrete paths or entry points. Use [the report template](assets/REVIEW_REPORT.md) for the first report or copy its dated section for a later round. Give each area its own block, initially `Queued`.
+4. Commit the inventory on `review/<target>/round-<N>`. Choose N from the same inventory of remote refs and report PR history used to rule out an active round. Use one more than the highest known round, including closed PRs. If you refresh that inventory, repeat discovery. Push the branch, then open a draft report PR. If creators race, fetch the winning branch and reuse its inventory and PR after checking the round, scope and target. Recover a published inventory with no PR by opening its draft. Resolve access errors first. Publish the inventory and establish the PR before claiming work.
+
+## Publish a change to the queue
+
+- Before committing or pushing, check whether the findings, coverage notes or fix details are safe to share with everyone who can see the branch or PR. Draft PRs in public repositories are public. Keep undisclosed vulnerabilities and sensitive evidence out of shared Git history and PRs. Use the project's private disclosure channel (see `SECURITY.md`), or ask the maintainer privately for the reporting channel. Coordinate publication and remediation through that channel until the maintainer clears the material for sharing.
+- Give each session its own clone or detached report worktree. Start each transition from the fetched report tip and check the item, state and owner there. Commit only the intended report edit. Verify that the commit's parent is the exact tip you inspected, then push the commit to the shared branch with a normal fast-forward push. **A claim takes effect when the remote accepts it.** Use `@handle/session` as owner, with a distinct short token for each working session, including sessions sharing a GitHub account.
+- If the push is rejected or its outcome is uncertain, fetch and inspect the remote entry. If the intended update is already there, continue. Otherwise reconstruct the update on the new tip only if the transition is still valid. Preserve other writers' entries. If another session holds the claim, choose another item. Never force-push the report branch or blindly replay a stale edit.
+- Only the recorded session works an active claim. An owner may release it to `Queued` (area) or `Open` (finding), or explicitly hand it off. A maintainer can reassign a claim with a recorded reason. Save partial coverage, branch/commit or PR links, and the next step before transferring ownership. Age alone never releases a claim.
+- Work one item at a time. Honor a named item or explicit count. In the requested queue, resume any eligible `Reviewing` or `Addressing` item assigned to your exact session (including a handoff) before claiming new work. Continue from its recorded checkpoint, using the same baseline for review or the current target for a fix. For an unrestricted request, continue until all remaining items belong to other sessions, are blocked or are waiting for PRs. Record blockers and the next step on the item and summarize them when stopping.
+
+## Review areas
+
+1. Claim a queued area by publishing `Reviewing` and the owner. Review the paths and entry points at the **recorded baseline SHA**. Use repository-specific review guidance where relevant.
+2. For each actionable finding cleared for the shared queue, record impact, evidence (a commit-pinned source location and/or observed behavior), suggested action and priority. Apply the project's priority scale, otherwise use P0 critical, P1 high, P2 normal, P3 low. Assign the next unused area-local ID, e.g. `UI-USER-01`. Keep that ID stable within the round. New findings start `Open` with no owner.
+3. Publish shareable findings, checks performed, and verification limits together. Mark the area `Reviewed` when coverage is complete, retaining reviewer attribution. If the area adds no findings to the shared queue, say so and record the shareable checks. If scope remains unchecked, keep the area unfinished and identify the remaining work. Fix authors can claim published findings while other areas are under review.
+
+## Address findings
+
+1. Reconcile PRs first, including interrupted attempts. When taking a new claim, select the requested open finding, otherwise the highest-priority available one (report order breaks ties). Publish `Addressing` and the owner before investigating or editing code.
+2. Fetch the current target and check whether the finding still applies. Before creating a PR, check for an existing attempt using the lookup below. Reuse an open fix PR. Read the reason for an unmerged closure before starting a replacement.
+3. If a change is needed, use a separate worktree from the current target tip. Name the shared source branch `fix/review-<report PR number>/<finding ID>-<attempt>`, starting at 1 and advancing after a recorded unmerged closure. Recover existing work on that branch. Implement the fix and verify the affected behavior through its normal entry point.
+4. Immediately before publishing code and again before opening the PR, fetch the report and reconcile existing attempts for this finding, including historical links. Proceed only while it is `Addressing`, this session owns it, and there is no current PR. Check the source/target pair, push normally, and reuse any PR already opened for it. Cite the finding ID, report PR URL, and verification evidence or limits in the fix PR. Publish its URL and `PR open` on the report branch.
+5. Use `Already fixed` when target code and evidence show the problem is gone. Use `Duplicate` with a link or ID identifying the original finding. A maintainer can mark an item `Deferred` or `Declined`. Record who decided and why alongside the finding.
+
+## Reconcile and finish
+
+Look up the actual PR state on the hosting service. For every `Open` finding with historical attempts, check their links during reconciliation, even when nobody has claimed the finding. For an `Addressing` finding missing its current link, check its history and search PRs by finding ID **and report PR**. Verify repository, target and change. A past attempt still closed unmerged stays historical. Restore a verified merge into the target as the current attempt and mark the finding `Fixed`. Otherwise restore the sole reopened or newly discovered open PR and mark the finding `PR open`. Resolve conflicting live attempts before opening another PR. Any session can restore a verified link while preserving the recorded owner or leaving the finding unassigned.
+
+Once a current link is established, track its PR. A verified merge into the target makes the finding `Fixed`. An open PR takes status `PR open`. If it closed unmerged, return the finding to `Open`, clear the owner and retain the URL as a closed attempt. If PR state is unavailable or ambiguous, keep the current status and hold off on a replacement PR until it is verified. Publish each correction using the same concurrency checks as a claim.
+
+When every area is `Reviewed` and every finding is `Fixed`, `Already fixed`, `Duplicate`, `Deferred` or `Declined`, publish a final summary of coverage, verification limits, fixes and dispositions. Check the report PR still targets the recorded branch and its full PR diff changes only `REVIEW_REPORT.md`. Record any mismatch as a blocker. Otherwise mark the PR ready for review and leave merging to the repository's authorized process. Until then, a status request should identify outstanding areas, findings and PRs from the shared record.
