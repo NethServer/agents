@@ -56,11 +56,6 @@ nothing and tells you it moved.
   an idempotent script in the matching `update-core` hook directory — and a hook
   without the executable bit is skipped with only a debug-level message.
   (`references/build-test-ship.md`)
-- A core UI change to a page title, a label or the login page must update the
-  screenshot test `core/tests/10__cluster_sanity/35__ui.robot` in the same pull
-  request. CI runs it only on Renovate pull requests, so the pull request that breaks
-  it stays green. The login page labels are also used by the module tests.
-  (`references/build-test-ship.md`)
 - `go build .` does not build api-server: `api-server-logs.go` is a second `func main`
   in the same package directory, so build it as `go build api-server.go`. The three Go
   components are three independent modules with no workspace file — run `go fmt` in the

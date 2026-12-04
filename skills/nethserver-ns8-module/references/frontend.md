@@ -182,27 +182,25 @@ A changed English page title, tab label or field label can break the UI screensh
 
 ## UI screenshot test
 
-Most modules have a `Take screenshots` test case in `tests/*.robot`, tagged `ui`. It uses the Robot Framework Browser library: it logs in to cluster-admin, opens each page of the module and waits for a visible element before each screenshot. If the element does not appear in 10 seconds, the test fails.
+Most modules have a `Take screenshots` test case in `tests/*.robot`, tagged `ui`. It uses the Robot Framework Browser library: it logs in to cluster-admin, opens each page of the module and waits until an element is visible before it takes the screenshot. If the element is not visible within 10 seconds, the test fails. Most tests wait only for the `h2` titles of the Status, Settings and About pages. A few also click tabs and wait for tile titles or field labels.
 
-CI runs this test only on Renovate pull requests that change `ui/` or `build-images.sh` (`ui_tests_strategy: on_renovate_ui_change` in `.github/workflows/test-module.yml`). The check compares only the last commit of the branch. So the pull request that changes a page passes CI, and the next Renovate pull request that updates a UI dependency fails.
+CI runs this test only on Renovate pull requests whose last commit changes `ui/` or `build-images.sh` (`ui_tests_strategy: on_renovate_ui_change` in `.github/workflows/test-module.yml`). So the pull request that changes a page passes CI, and the next Renovate pull request that updates a UI dependency fails.
 
 When you change the UI, update the test in the same pull request:
 
 1. Search `tests/` for each route, English text and label that you change.
-2. Change every match to the new value.
+2. Change every match to the new value. After you rename a route, also update `page=<route>` in the test, even if a redirect keeps the old route working.
 3. For a new page or tab, add a step with its own screenshot. Keep the screenshot numbers in sequence.
 
 | UI change | Test line it breaks |
 |---|---|
-| Rename or remove a route in `ui/src/router/index.js`. A redirect from the old route does not help: the test waits for the old title. | `Go To https://${NODE_ADDR}/cluster-admin/#/apps/${module_id}?page=<route>` |
+| Remove a route in `ui/src/router/index.js`, or rename it without a redirect from the old route | `Go To https://${NODE_ADDR}/cluster-admin/#/apps/${module_id}?page=<route>` |
 | Change the English page title in `ui/public/i18n/en/translation.json`, or put the title in an element other than `h2` | `Wait For Elements State iframe >>> h2 >> text="<title>"` |
-| Rename or remove a tab, or move tabs to another page | `Click iframe >>> role=tab[name="<tab label>"]` |
-| Change which tab opens first | The wait after `Go To` finds the element of the old first tab hidden |
+| Rename or remove a tab, or move it to another page | `Click iframe >>> role=tab[name="<tab label>"]` |
 | Change the text or the heading level of a tile title, or the text of a field label | `iframe >>> h4 >> text="<title>"`, `iframe >>> text="<label>"` |
-| Change the `aria-label` of a button | `button[aria-label="<label>"]` |
-| Add a second element that matches the same selector, also a hidden one | The Browser library runs in strict mode and fails when a selector matches more than one element |
+| Add a second element that a `text=` or CSS selector also matches, even a hidden one | The Browser library uses strict mode: a selector that matches more than one element fails |
 | Show the title only after a slow task completes | `timeout=10s` |
 
-`text="..."` matches the whole text exactly and is case-sensitive: `text="Threat Shield"` does not match a title "Threat Shield IP". The test reads the English strings.
+`text="..."` matches the whole text exactly and is case-sensitive: `text="Threat Shield"` does not match the title "Threat Shield IP". `role=tab[name="..."]` also matches the whole name, but it ignores case and skips hidden elements. The test reads the English strings.
 
 To run the test before you open the pull request, use `run-ns8-tests` from `NethServer/ns8-github-actions` against a test node: `RUN_UI_TESTS=true run-ns8-tests <LEADER_NODE> ghcr.io/nethserver/<module>:<branch>`.

@@ -35,7 +35,6 @@ Pick the one reference file that matches your task from the map below.
 - Non-zero exit from any action step or event handler step halts the remaining sequence. (`references/backend.md`)
 - Restarting only the pod's `<module>.service` may skip its children. Check the service dependencies in Systemd unit configuration, and list each service as `systemctl --user restart ...` argument. (`references/backend.md`)
 - Avoid implicit Let's Encrypt certificate requests during `restore-module` and `clone-module` procedures. If they call `configure-module` as subtask, pass every field it needs, starting from the restored environment keeping `lets_encrypt: False` (or any equivalent LE setting). Check `configure-module/validate-input.json`. (`references/backup-restore.md`)
-- A UI change that renames or removes a route, a page title, a tab or a label must update the `Take screenshots` test in `tests/` in the same pull request. CI runs that test only on Renovate pull requests, so the pull request that breaks it stays green. (`references/frontend.md`)
 - In the frontend, `Ns*` (ns8-ui-lib) components take priority over `cv-*` (Carbon Vue) — only fall back to `cv-*` when no `Ns*` equivalent exists. (`references/frontend.md`)
 
 ## Testing
