@@ -94,7 +94,7 @@ Header cells in `Text/Primary neutral`; **every body cell, including the first c
 ## 4. Badge — `NeBadgeV2` and statuses
 
 - **Team rule (pending decision): never use a badge for a status.** A status is always **icon + label**: the status icon of `site/icons.md` in its Icon token color (`site/colors.md`), followed by the label in `Text/Primary neutral` (or `Text/Secondary neutral`). The site's accessibility page and the `NeBadgeV2` description in Storybook still mention badges for statuses.
-- Badges only for a category, role or type and for selected removable items; colors from the Badge tokens of `site/colors.md`, same color = same meaning, never color for variety.
+- Badges only for a category, role or type, for the company an object belongs to (My Nethesis: plain company icon + name, in the color of the company type, as in "Company icons" in `SKILL.md`) and for selected removable items; colors from the Badge tokens of `site/colors.md`, same color = same meaning, never color for variety.
 
 ---
 
