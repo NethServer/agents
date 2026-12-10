@@ -31,6 +31,7 @@ If this file disagrees with the site or Storybook, the site wins for text, icons
 | Go to another page or an external site | `NeLink` with an `href` (or a button labelled `Go to …` / `Open …`) | `NeButton` styled as a link; `NeLink` without `href` for an action (use a Tertiary `NeButton`) |
 | Compact familiar action in table/toolbar/card | `NeButton` icon-only + `NeTooltip` | icon without tooltip |
 | Menu of actions (kebab) of a row, card or page | `NeDropdown` | `NeDropdownFilterV2` |
+| Main action with alternatives or other ways to do it, such as the addresses a system opens at | `NeSplitButton` (versions after 3.18.0) | `NeButton` next to a `NeDropdown` |
 | Filter a table/list by a data category | `NeDropdownFilterV2` | `NeDropdown`, deprecated `NeDropdownFilter` |
 | Sort a table/list | `NeSortDropdown` (neutral trigger `Sort` + `chevron-down`, never Primary or the product color) | custom select, a Secondary `NeButton` as trigger |
 | Status of an object (Enabled, Disabled, Expired…) | icon + label (team rule, §4) | badge, colored text alone, a colored dot alone |
