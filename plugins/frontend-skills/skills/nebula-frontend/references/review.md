@@ -116,6 +116,10 @@ it once for the project with a few examples, not line by line.
   start at 10 rows or lacks some of the sizes 5, 10, 25, 50 and 100, that forgets the size the
   user chose when the page opens again, or that stays on its page after a new size, a search or
   a filter.
+- **Order of the filters**, by "Tables" in
+  https://nethesis.github.io/nebula-design-system/layout.md: a filter of a toolbar placed before
+  a filter whose choice changes its options. A recommendation: report it as **low**, and skip it
+  when the filter that comes first is the one used most.
 - **Accessibility**, by the rules of
   https://nethesis.github.io/nebula-design-system/accessibility.md: form fields without a label,
   or a label linked to the wrong field (two fields with the same `id`); click handlers on
