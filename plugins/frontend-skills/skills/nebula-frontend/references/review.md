@@ -62,7 +62,9 @@ it once for the project with a few examples, not line by line.
   one by one (whole packs, `library.add()`, names as strings); an icon that differs from the one
   `icons.json` gives for that meaning, or that it lists under `avoid`; custom icons listed under
   `customIconsWithoutMeaning`; a `circle-*` icon inside a badge; decorative icons without
-  `aria-hidden="true"`; icon-only buttons without an accessible label and a tooltip.
+  `aria-hidden="true"`; icon-only buttons without an accessible label, or without a tooltip
+  when they are not common icon buttons (the row or card menu, a chevron that opens a menu or
+  expands, the X that closes), as in Buttons and actions of the writing guidelines.
 - **Text**: literal strings instead of i18n keys; values written into an i18n string instead of
   passed as parameters, such as a minimum length; texts that break the writing guidelines; terms
   the glossary lists under `avoid` (`references/text.md`); server messages shown where the
