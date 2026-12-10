@@ -95,7 +95,8 @@ the JSON files with `jq`: a tool that summarizes a page loses the field names.
   meaning (create, edit, delete, download, status…), from the package of its `pack`, and never
   an icon it lists under `avoid`. For a meaning it does not list, a Font Awesome Solid icon that
   no other meaning uses. An icon next to a text label gets `aria-hidden="true"`; an icon
-  without text needs an accessible label and a tooltip.
+  without text needs an accessible label, and a tooltip unless it is a common icon button: the
+  row or card menu (ellipsis), a chevron that opens a menu or expands, the X that closes.
 - Import each icon from the package of its pack and pass the imported object to
   `FontAwesomeIcon`:
 
@@ -137,15 +138,14 @@ the JSON files with `jq`: a tool that summarizes a page loses the field names.
   end in `Label` (`clearSearchLabel`, `closeAriaLabel`, `noOptionsLabel`…): their defaults are
   English, so pass each one that the component shows in the way you use it, such as the close
   label when there is a close button.
-- Interactive elements must work with the keyboard and keep a visible focus ring, the one of
-  `foundations.json`: `focus-visible:ring-2 focus-visible:ring-primary-500`, shade 300 in the
-  dark theme (`dark:focus-visible:ring-primary-300`). A click handler goes on a button or a
-  link, never on a `div`, a `span` or a table row, and a link (`NeLink`, `<a>`) needs an
-  `href`: for an action, use `NeButton`. Form fields need a label. A control that shows only on
-  hover also shows with the focus, and its action is also where touch screens reach it, such as
-  the row menu. The other accessibility rules, such as no text dimmed with opacity, no status
-  shown by color alone, targets of at least 24 × 24 px and the same result with every input,
-  are in https://nethesis.github.io/nebula-design-system/accessibility.md.
+- Interactive elements must work with the keyboard and keep a visible focus ring, with the
+  classes of the focus ring in `foundations.json` for both themes. A click handler goes on a
+  button or a link, never on a `div`, a `span` or a table row, and a link (`NeLink`, `<a>`)
+  needs an `href`: for an action, use `NeButton`. Form fields need a label. A control that shows
+  only on hover also shows with the focus, and its action is also where touch screens reach it,
+  such as the row menu. The other accessibility rules, such as no text dimmed with opacity, no
+  status shown by color alone, targets of at least 24 × 24 px and the same result with every
+  input, are in https://nethesis.github.io/nebula-design-system/accessibility.md.
 
 ## Before you finish
 

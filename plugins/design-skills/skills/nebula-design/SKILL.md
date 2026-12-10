@@ -43,6 +43,8 @@ Then read the source of the file (second column). These are the files the site i
 | https://nethesis.github.io/nebula-design-system/colors.json | `nebula-design-system/data/colors.json` | Semantic color tokens with Tailwind classes, both themes | `site/colors.md` |
 | https://nethesis.github.io/nebula-design-system/foundations.json | `nebula-design-system/src/foundations.ts` | Typography, icon sizes, spacing, radius, focus ring, elevation, shadow | `site/foundations.md` |
 | https://nethesis.github.io/nebula-design-system/accessibility.md | `nebula-design-system/content/accessibility.md` | Contrast, color, keyboard, focus, pointer and touch, screen readers | `site/accessibility.md` |
+| https://nethesis.github.io/nebula-design-system/layout.md | `nebula-design-system/content/layout.md` | Where the parts of a page go: shell, page header, buttons of cards and dialogs, dashboards, forms, tables, small screens, toasts | `site/layout.md` |
+| https://nethesis.github.io/nebula-design-system/loading-and-errors.md | `nebula-design-system/content/loading-and-errors.md` | Loading, errors, empty lists, the state of an action | `site/loading-and-errors.md` |
 | https://nethesis.github.io/nebula-design-system/introduction.md | `nebula-design-system/content/introduction.md` | What NDS is made of; how it applies to NethServer 8 | `site/introduction.md` |
 | https://nethesis.github.io/vue-components/components.json | `vue-components/src/components/*.vue` and `vue-components/stories/*.stories.ts` (patterns: `stories/Pattern*.stories.ts`) | What each Ne* component and pattern is for, deprecated → replacement | `site/components-index.md` |
 
@@ -63,7 +65,6 @@ Decisions of the UX team that are already valid but not yet published on the sit
 
 | Decision | Instead of (site today) | Where the skill applies it |
 |---|---|---|
-| **Create buttons of drawers and modals show only the action, without the object**: drawer `Create contact` ends with `Create`. Edit drawers still end with `Save`. Page header and empty-state buttons keep the object (`Create contact`). | `Create user` drawer ends with `Create user` | `components.md` §2, §8; `patterns.md` §2; checklist and example below |
 | **Custom icons without an agreed meaning are proposed, not avoided**: when a meaning has no icon, propose to the designer both the fitting Nethesis custom icons of the `customIconsWithoutMeaning` list in `icons.json` and a free Font Awesome Solid icon; the designer chooses, then the meaning is added to the dictionary. Never use one without asking. | "Do not use the custom icons listed in customIconsWithoutMeaning" | `foundations.md` "Icons"; `components.md` §11; workflow step 4 |
 | **Status = icon + label, never a badge** (Nebula Figma) | site accessibility "A badge that says Expired"; `NeBadgeV2` described for statuses | `components.md` §1, §4; `patterns.md` §1 |
 | **Italian of `Something went wrong.` = `Qualcosa è andato storto.`** | no Italian given | Italian translations |
@@ -112,6 +113,8 @@ Read what the task needs; don't load everything up front. "live" files are read 
 | live `colors.json` | Exact semantic token and Tailwind classes for a color. |
 | live `foundations.json` | Exact typography, icon sizes, spacing, radius, focus ring, elevation, shadow values. |
 | live `accessibility.md` | Contrast, color, keyboard, focus, pointer and touch, screen readers. |
+| live `layout.md` | Where the parts of a page go: shell, page header, buttons of cards and dialogs, dashboards, forms, tables, small screens, toasts. |
+| live `loading-and-errors.md` | Which indicator shows loading, an error or an empty list, and the state of an action. |
 | live `components.json` (vue-components) | What each Ne* component and pattern is for, deprecated → replacement, Storybook links. |
 | `vue-components/src/components/<Name>.vue` (repo) | Exact props/emits/slots of a Ne* component, only when the design depends on them. |
 | `references/figma-components.md` | Before drawing any component: specs read from the Nebula Figma file (side drawer, text input, radio, icon button, sidebar), focus rules, how to read a component that isn't there. |
@@ -144,7 +147,7 @@ Read what the task needs; don't load everything up front. "live" files are read 
 - [ ] Product shell drawn (sidebar + top bar of the real product), hovers as in the product
 - [ ] Every state covered: loading, empty (right case), no results, error, success, disabled/gated
 - [ ] One Primary action per view: with no objects yet, the create button is only in the empty state; modal/drawer pairs are Tertiary + Primary; Danger only to confirm destructive actions
-- [ ] Buttons: verb + object, glossary verbs (Create/Add, Edit, Delete/Remove), create buttons of drawers and modals show only the action (`Create`, pending decision), edit drawer `Save`, page header and empty state `Create <object>`, `Details` with eye, kebab items without object, `Go to` vs `Open`; no OK/Yes/Confirm/Submit/Done
+- [ ] Buttons: verb + object, glossary verbs (Create/Add, Edit, Delete/Remove), create buttons of drawers and modals show only the action (`Create`), edit drawer `Save`, page header and empty state `Create <object>`, `Details` with eye, kebab items without object, `Go to` vs `Open`; no OK/Yes/Confirm/Submit/Done
 - [ ] Empty states: case and copy from the guidelines, Solid icon, description almost always, ≤2 actions stacked Primary then Tertiary, no action when there's nothing to do
 - [ ] Modals: action-led title, no questions; body names the object without quotes and states consequences; main button repeats the title verb; Cancel vs Close
 - [ ] Toasts: only for actions applied immediately whose result isn't already visible (none for NethSecurity pending changes); `<Object> created` / `<Object type> <name> has been created`

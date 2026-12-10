@@ -62,7 +62,9 @@ it once for the project with a few examples, not line by line.
   one by one (whole packs, `library.add()`, names as strings); an icon that differs from the one
   `icons.json` gives for that meaning, or that it lists under `avoid`; custom icons listed under
   `customIconsWithoutMeaning`; a `circle-*` icon inside a badge; decorative icons without
-  `aria-hidden="true"`; icon-only buttons without an accessible label and a tooltip.
+  `aria-hidden="true"`; icon-only buttons without an accessible label, or without a tooltip
+  when they are not common icon buttons (the row or card menu, a chevron that opens a menu or
+  expands, the X that closes), as in Buttons and actions of the writing guidelines.
 - **Text**: literal strings instead of i18n keys; values written into an i18n string instead of
   passed as parameters, such as a minimum length; texts that break the writing guidelines; terms
   the glossary lists under `avoid` (`references/text.md`); server messages shown where the
@@ -116,6 +118,10 @@ it once for the project with a few examples, not line by line.
   start at 10 rows or lacks some of the sizes 5, 10, 25, 50 and 100, that forgets the size the
   user chose when the page opens again, or that stays on its page after a new size, a search or
   a filter.
+- **Order of the filters**, by "Tables" in
+  https://nethesis.github.io/nebula-design-system/layout.md: a filter of a toolbar placed before
+  a filter whose choice changes its options. A recommendation: report it as **low**, and skip it
+  when the filter that comes first is the one used most.
 - **Accessibility**, by the rules of
   https://nethesis.github.io/nebula-design-system/accessibility.md: form fields without a label,
   or a label linked to the wrong field (two fields with the same `id`); click handlers on

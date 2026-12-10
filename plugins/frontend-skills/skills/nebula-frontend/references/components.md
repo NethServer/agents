@@ -46,6 +46,10 @@ with their Storybook links and the code of their stories.
   (`<table>PageSize`), as "Tables" in the Layout page says. Use what the project already has (in
   My Nethesis, `loadPageSizeFromStorage` and `savePageSizeToStorage`). A new size, a search or
   a filter brings the table back to its first page.
+- **Order of the filters of a table**: when the options of a filter depend on another filter,
+  put the filters after the search field in that order, each one after the filters it depends
+  on, as "Tables" in the Layout page recommends. A recommendation, not a rule: a filter used
+  much more often can come first.
 - **A dashboard**: a grid of `NeCard` cards, counters, charts or other statistics, as
   "Dashboard" in the Layout page says: the icon and the title in the `title` slot, the number of
   a counter in the `topRight` slot. Use what the project already has (in My Nethesis,
