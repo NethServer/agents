@@ -24,6 +24,6 @@ string in the handoff.
 ## Iconography
 
 - Carbon icons from `@carbon/icons-vue` v10: 16px in small controls and table cells, 20px in buttons and notifications, 32px at the top of NsInfoCard.
-- Empty states and onboarding use the NS pictograms (`ns8-ui-lib`, `src/lib-components/pictograms/`): 32×32 viewBox, drawn at 64px, single ink `text-01` / `currentColor`.
-- The NS8 logo is the white "ns" mark on a Blue NS disc (`ns8-core`, `core/ui/src/assets/logo.png`): use it, don't redraw it.
+- Empty states and onboarding use the NS pictograms (Pictograms asset group of the artifact; source: `ns8-ui-lib`, `src/lib-components/pictograms/`): 32×32 viewBox, drawn at 64px, single ink `text-01` / `currentColor`.
+- The NS8 logo is the white "ns" mark on a Blue NS disc (Logos asset group of the artifact; source: `ns8-core`, `core/ui/src/assets/logo.png`): use it, don't redraw it.
 - No emoji in the UI.

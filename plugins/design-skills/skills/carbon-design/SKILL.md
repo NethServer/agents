@@ -18,7 +18,7 @@ In this order:
 4. **The Figma library "Carbon Design System - Nethesis"** (file key `VNM2VZZ1NgPhbvZ51r3eF2`) — the designs; its color values win over the ones compiled in ns8-core.
 5. **For text, the writing guidelines and the glossary of the Nebula Design System**, which apply to NS8 too: `references/writing.md` says how to read them.
 
-The `references/` files of this skill are working copies of those sources: tokens with Carbon v10 and Figma names, every `Ns*` component with its guidelines. If they disagree with a source of truth, follow the source and say what needs updating in the skill.
+The **Carbon Design System** artifact (https://claude.ai/artifact/ApbJTcZUxyza6wcs4vgsdm) and the `references/` files of this skill are working copies of those sources: tokens with Carbon v10 and Figma names, every `Ns*` component with preview and guidelines, NS pictograms and logo. If they disagree with a source of truth, follow the source and say what needs updating in the artifact or the skill.
 
 The Storybooks are built in the browser, so fetching their pages returns nothing. When you need the exact props of a component, clone the repo read-only into a scratch folder (`git clone --depth 1 https://github.com/NethServer/ns8-ui-lib`) and read its source. Mockups rarely need them.
 
@@ -31,7 +31,7 @@ The Storybooks are built in the browser, so fetching their pages returns nothing
 | NethSecurity, NethVoice admin, NethLink, NethService, My Nethesis; `@nethesis/vue-components`, Vue 3, Tailwind; `Ne*` | Nebula Design System: use the **nebula-design** skill |
 | NS8 User Portal, NethVoice CTI (React) | Neither for now: say it is out of scope and ask |
 
-NethSecurity has no Carbon features. If signals contradict each other, stop and ask: never mix `Ns*`/Carbon with `Ne*`/Tailwind.
+NethSecurity has no Carbon features. If signals contradict each other, stop and ask: never mix `Ns*`/Carbon with `Ne*`/Tailwind. In Claude, use the **Carbon Design System** artifact as the design system of mockups and designs, never the Nebula one and never another design system set as default.
 
 ## Reference files
 
@@ -50,8 +50,8 @@ NethSecurity has no Carbon features. If signals contradict each other, stop and 
    - Frames default to 1920×1080 (taller only when needed to show all content); card grids use 4 columns; layouts stay responsive.
    - Gray `ui-01` page with white `light` tiles; Carbon UI shell (Gray 100 header and side navigation); square corners; no shadows on tiles; Blue NS `interactive-01` as the only brand color; status colors only through the status tokens and always with icon and text.
    - Only components that exist in `ns8-ui-lib` or `@carbon/vue` v2. No dot-ratings (use NsProgressBar), no invented Carbon components.
-   - An HTML mockup or interactive prototype uses the values of `foundations.md` and draws the components as `components.md` describes them; a design to keep in Figma follows step 4.
-4. **Bring it into Figma when asked.** Use the Figma connector and the Figma skills, building the screen with the components and variables of "Carbon Design System - Nethesis" rather than redrawing them. Figma token names are Carbon v11-style (`$layer-01`); the token table in `foundations.md` gives the Figma name of each v10 token used in code.
+   - For a mockup to keep and share, make a design from the Carbon Design System artifact; for an interactive prototype, a page built with the same tokens and components (`foundations.md`, `components.md`).
+4. **Bring it into Figma when asked.** Use the Figma connector and the Figma skills, building the screen with the components and variables of "Carbon Design System - Nethesis" rather than redrawing them. Figma token names are Carbon v11-style (`$layer-01`); each token note in the artifact, and the token table in `foundations.md`, gives the v10 name used in code.
 5. **Self-review** with the checklist below, then hand off.
 
 ## Self-review checklist

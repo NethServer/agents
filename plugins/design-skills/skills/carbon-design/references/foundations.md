@@ -1,6 +1,6 @@
 # NS8 foundations
 
-Working copy of the NS8 tokens; sources of truth are ns8-ui-lib, ns8-core and the Figma library "Carbon Design System - Nethesis". Token names are Carbon v10 (`$ui-01`, `$interactive-01`…), as in code.
+Working copy of the tokens of the Carbon Design System artifact (tokens.json); sources of truth are ns8-ui-lib, ns8-core and the Figma library "Carbon Design System - Nethesis". Token names are Carbon v10 (`$ui-01`, `$interactive-01`…), as in code.
 
 ## Tokens
 

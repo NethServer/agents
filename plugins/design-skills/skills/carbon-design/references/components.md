@@ -202,7 +202,7 @@ Centered pictogram (or Lottie animation), title and description for lists and pa
 **Use**
 - Title says what is missing ("No backup destination"); description says how to get started.
 - Add the primary creation button below with class `empty-state-button` (2rem top margin), `empty-state-button-no-description` (1rem) when there is no description.
-- Pick the pictogram that matches the object (Folder, HardDrive, Group, User…), see the pictograms in `ns8-ui-lib` (`src/lib-components/pictograms/`).
+- Pick the pictogram that matches the object (Folder, HardDrive, Group, User…), see the Pictograms asset group of the artifact (source: `ns8-ui-lib`, `src/lib-components/pictograms/`).
 
 ### NsInlineNotification
 Persistent in-page message tied to the page or section it sits in, with optional action button and loading state.
@@ -293,7 +293,7 @@ SVG wrapper (32×32 viewBox) for the NS pictograms; the pictogram itself goes in
 **Props**: `title` (accessible name), `width` / `height` (64), `color` (`currentColor`).
 
 **Use**
-- Empty states and onboarding, one pictogram per screen, 64px, `text-01`. The full set is in `ns8-ui-lib`, `src/lib-components/pictograms/`.
+- Empty states and onboarding, one pictogram per screen, 64px, `text-01`. The full set is in the Pictograms asset group of the artifact and in `ns8-ui-lib`, `src/lib-components/pictograms/`.
 
 ### NsStatusCard
 Tile with a large number, a label and optional success / warning / error counters.
