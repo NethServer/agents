@@ -42,11 +42,14 @@ it without the coding skills:
 - `nebula-design` — create mockups and prototypes of Nethesis products that follow the Nebula
   Design System, prepare screens for developers and bring them into Figma, and review UI copy,
   terminology, icons and Italian translations
-- `carbon-design` — the same for NethServer 8 interfaces built with Carbon (coming soon)
+- `carbon-design` — the same for NethServer 8 interfaces built with Carbon: mockups,
+  prototypes, Figma screens and reviews of NS8 labels and UI copy
 
-Developers keep using `nebula-frontend`: when both plugins are installed, code in a frontend
-project goes to `nebula-frontend`, designs and copy outside a project to `nebula-design`. To
-test a change to these skills, run their [eval suite](plugins/design-skills/evals/README.md).
+Developers keep using their skills: when the plugins are installed together, code in a frontend
+project goes to `nebula-frontend`, code of an NS8 module to `nethserver-ns8-module` (with
+`nebula-frontend` for its interface text), designs and copy outside a project to `nebula-design`,
+or to `carbon-design` for NethServer 8. To test a change to these skills, run their
+[eval suite](plugins/design-skills/evals/README.md).
 
 ## Skill structure and context cost
 
@@ -92,7 +95,7 @@ frontier-model turn on mechanical work:
 | --- | --- |
 | `nethserver-pr`, `nethserver-release` | `haiku` |
 | `conventional-commit`, `nethserver-issue`, `nethserver-containerfile` | `sonnet` |
-| `nethserver-admin`, `nethserver-ns8-core`, `nethvoice-admin`, `nethvoice-release`, `nethserver-ns8-module`, `nebula-frontend`, `nebula-design` | none — these need full reasoning |
+| `nethserver-admin`, `nethserver-ns8-core`, `nethvoice-admin`, `nethvoice-release`, `nethserver-ns8-module`, `nebula-frontend`, `nebula-design`, `carbon-design` | none — these need full reasoning |
 
 In Claude Code, the override applies to the turn that invokes the skill and is not saved to
 your settings. Remove the `model:` line if you would rather always use your session model.
