@@ -96,7 +96,8 @@ with their Storybook links and the code of their stories.
 ## Forms
 
 - Every field has a `label`. Show validation errors through `invalidMessage`, not with separate
-  text, and helper text through `helperText`.
+  text, helper text through `helperText`, and the tooltip of a field through the `tooltip` slot,
+  with an `NeTooltip` inside.
 - Validate with the library and the helpers the project already uses (valibot in My Nethesis
   and NethSecurity): find an existing form and follow it.
 - When the validation fails, move the focus to the first invalid field with `focusElement` of
@@ -104,8 +105,8 @@ with their Storybook links and the code of their stories.
 - An error that is not about one field, such as a failed save, goes in an
   `NeInlineNotification` (*Inline error notification* pattern).
 - For a new password, follow the *New password form* pattern.
-- The texts of labels, helper texts and validation messages follow the "Forms" section of the
-  writing guidelines (`references/text.md`).
+- The texts of labels, helper texts, tooltips of fields and validation messages follow the
+  "Forms" section of the writing guidelines (`references/text.md`).
 
 ## Finding what exists
 
