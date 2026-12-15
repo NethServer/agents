@@ -85,15 +85,15 @@ Working copy of the tokens of the Carbon Design System artifact (tokens.json); s
 | `hover-tertiary` | #0081b0 | Hover on `interactive-03` (ns8-core compiles #0094ca). Figma: $button-tertiary-hover. |
 | `active-tertiary` | #0072a3 | Active on `interactive-03` (ns8-core compiles #0085b7). Figma: $button-tertiary-active. |
 | `hover-ui` | #e5e5e5 | Hover on `ui-01`, `field-01`, ghost buttons. Figma: $layer-hover-01, $field-hover-01. |
-| `hover-light-ui` | #e8e8e8 | Hover on `ui-02`, `field-02`. Figma: $layer-hover-02. |
-| `hover-row` | #e8e8e8 | Table row hover. |
+| `hover-light-ui` | #e5e5e5 | Hover on `ui-02`, `field-02`. Figma: $layer-hover-02, $field-hover-02. |
+| `hover-row` | #e5e5e5 | Table row hover. |
 | `hover-selected-ui` | #cacaca | Hover on selected rows and items. Figma: $layer-selected-hover-01. |
 | `active-ui` | #c6c6c6 | Active on `ui-01`. Figma: $layer-active-01. |
 | `active-light-ui` | #c6c6c6 | Active on `ui-02`. Figma: $layer-active-02. |
 | `selected-ui` | #e0e0e0 | Selected on `ui-01` (selected row). Figma: $layer-selected-01. |
 | `selected-light-ui` | #e0e0e0 | Selected on `ui-02`. Figma: $layer-selected-02. |
 | `inverse-hover-ui` | #4c4c4c | Hover on `inverse-02`. Figma: $background-inverse-hover. |
-| `hover-danger` | #ba1b23 | Hover on danger buttons. Figma: $button-danger-hover. |
+| `hover-danger` | #b81921 | Hover on danger buttons. Figma: $button-danger-hover. |
 | `active-danger` | #750e13 | Active on danger buttons. Figma: $button-danger-active. |
 | `disabled-01` | #f4f4f4 | Disabled field and tile fill (Carbon v10; no Figma entry). |
 | `disabled-02` | #c6c6c6 | Disabled button fill and disabled borders. Figma: $button-disabled, $border-disabled. |
