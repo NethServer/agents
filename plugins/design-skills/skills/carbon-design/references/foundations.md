@@ -5,7 +5,7 @@ Working copy of the tokens of the Carbon Design System artifact (tokens.json); s
 ## Tokens
 
 - Name tokens with Carbon v10 names (`ui-01`, `interactive-01`, `text-02`, `support-04`…), the names used in `ns8-ui-lib` SCSS. Each token's usage note gives the Figma (Carbon v11-style) name used in the library, for example `ui-01` = `$layer-01`.
-- Color values follow the Figma library. Where `ns8-core` compiles a different value, the value in the table below wins and the code is to be aligned: `support-04` and `link-02` (#0090de in code), `active-primary` and `active-tertiary` (#0085b7 in code), `hover-primary-text` (#0090de in code), `hover-primary` and `hover-tertiary` (#0094ca in code), `hover-ui` (#e5e5e5 in code, the Carbon v10 default; #e8e8e8 is the Gray 10 hover of Figma).
+- Color values follow the Figma library. Where `ns8-core` compiles a different value, the value in the table below wins and the code is to be aligned: `support-04` and `link-02` (#0090de in code), `active-primary` and `active-tertiary` (#0085b7 in code), `hover-primary-text` (#0090de in code), `hover-primary` and `hover-tertiary` (#0094ca in code).
 - One light theme only. NS8 has no dark mode; the header and side navigation use the Carbon UI shell (Gray 100).
 
 ## Color
@@ -84,7 +84,7 @@ Working copy of the tokens of the Carbon Design System artifact (tokens.json); s
 | `active-secondary` | #6f6f6f | Active on `interactive-02`. Figma: $button-secondary-active. |
 | `hover-tertiary` | #0081b0 | Hover on `interactive-03` (ns8-core compiles #0094ca). Figma: $button-tertiary-hover. |
 | `active-tertiary` | #0072a3 | Active on `interactive-03` (ns8-core compiles #0085b7). Figma: $button-tertiary-active. |
-| `hover-ui` | #e8e8e8 | Hover on `ui-01`, `field-01`, ghost buttons (ns8-core compiles #e5e5e5). Figma: $layer-hover-01 (Gray 10 hover). |
+| `hover-ui` | #e5e5e5 | Hover on `ui-01`, `field-01`, ghost buttons. Figma: $layer-hover-01, $field-hover-01. |
 | `hover-light-ui` | #e8e8e8 | Hover on `ui-02`, `field-02`. Figma: $layer-hover-02. |
 | `hover-row` | #e8e8e8 | Table row hover. |
 | `hover-selected-ui` | #cacaca | Hover on selected rows and items. Figma: $layer-selected-hover-01. |
