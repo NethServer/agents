@@ -1,6 +1,6 @@
 # Automated SIP and queue tests
 
-Read this only for explicitly authorized active testing. Keep the foundation, production and sensitive-data rules in the parent skill. Calls, fixture creation, FreePBX reloads and communications metadata collection require authorization for this instance. Never dial PSTN numbers or existing users. The runner accepts only its three fixture extensions and its queue as destinations.
+Read this only for explicitly authorized active testing. Follow the parent skill’s timing rule for active work and its usual preflight and sensitive-data rules. Calls, fixture creation, FreePBX reloads and communications metadata collection require authorization for this instance. Never dial PSTN numbers or existing users. The runner accepts only its three fixture extensions and its queue as destinations.
 
 ## Architecture and provenance
 

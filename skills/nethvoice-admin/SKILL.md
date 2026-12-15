@@ -19,7 +19,7 @@ Before SSH, shell, `api-cli`, `runagent`, or any NS8 operation:
 
 1. Activate `nethserver-admin` and follow its target, access, action-discovery, logging, and post-change rules.
 2. If `nethserver-admin` is unavailable or cannot be loaded, stop safely. Report that the required NS8 operations layer is missing; do not improvise commands from this skill.
-3. Confirm the user has authorized access to the named production system. Diagnosis authorization does not imply permission to change it.
+3. Confirm the user has authorized access to the named target. Diagnosis authorization does not imply permission to change it.
 
 ## Source precedence
 
@@ -31,6 +31,10 @@ Resolve conflicts in this order:
 4. NethVoice and NS8 administrator documentation.
 
 Record the installed versions and the source revision consulted. Never guess an action name, JSON field, service/container name, port, path, database schema, or expected unit state.
+
+## Timing for active work
+
+When the user identifies an isolated test instance in the request or in their workspace instructions, verify the host, module and affected services. If the requested operation and its effects are confined to that instance, use the requested test run as the impact window. Reuse authorization for the operations it covers. Before a disruptive reload or restart, apply the independent active-call check in `references/repair-and-lifecycle.md`, including its rules for active calls or an unreadable count. Apply the production window requirement if the work could affect production, shared services or real users, or if the target or impact is uncertain.
 
 ## Production workflow
 
@@ -59,4 +63,4 @@ Active tests require explicit authorization for the named test instance and the 
 
 After every change, verify and report all applicable items: service and container state plus restart counts; NethVoice-to-proxy routes; certificate assignment/state; Asterisk process/version/uptime; independently queried active calls and channels; the affected application behavior; NS8 audit evidence; and whether rollback is still available, was used, or was retired. A successful action exit code alone is not success.
 
-End diagnosis or change work with an incident record containing: target and installed versions; authorized scope and impact window; sanitized timeline; evidence and source provenance; actions/commands and approvals; changes or an explicit “none”; verification results; sensitive-data handling; remaining risk; and rollback status.
+End diagnosis or change work with an incident record containing: target and installed versions; authorized scope and impact window (for isolated tests, record the actual run times); sanitized timeline; evidence and source provenance; actions/commands and approvals; changes or an explicit “none”; verification results; sensitive-data handling; remaining risk; and rollback status.

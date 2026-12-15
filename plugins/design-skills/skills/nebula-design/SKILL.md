@@ -42,15 +42,13 @@ Then read the source of the file (second column). These are the files the site i
 | https://nethesis.github.io/nebula-design-system/icons.json | `nebula-design-system/icons.yaml` (+ list below) | Meaning → icon, icons to avoid, sidebar icons, custom icons without a meaning | `site/icons.md` |
 | https://nethesis.github.io/nebula-design-system/colors.json | `nebula-design-system/data/colors.json` | Semantic color tokens with Tailwind classes, both themes | `site/colors.md` |
 | https://nethesis.github.io/nebula-design-system/foundations.json | `nebula-design-system/src/foundations.ts` | Typography, icon sizes, spacing, radius, focus ring, elevation, shadow | `site/foundations.md` |
-| https://nethesis.github.io/nebula-design-system/accessibility.md | `nebula-design-system/content/accessibility.md` | Contrast, color, keyboard, focus, screen readers | `site/accessibility.md` |
+| https://nethesis.github.io/nebula-design-system/accessibility.md | `nebula-design-system/content/accessibility.md` | Contrast, color, keyboard, focus, pointer and touch, screen readers | `site/accessibility.md` |
 | https://nethesis.github.io/nebula-design-system/introduction.md | `nebula-design-system/content/introduction.md` | What NDS is made of; how it applies to NethServer 8 | `site/introduction.md` |
 | https://nethesis.github.io/vue-components/components.json | `vue-components/src/components/*.vue` and `vue-components/stories/*.stories.ts` (patterns: `stories/Pattern*.stories.ts`) | What each Ne* component and pattern is for, deprecated → replacement | `site/components-index.md` |
 
 The hand-written files in `references/` still name these sources as `site/<name>`: whenever you meet one of those names, read the file of the same row.
 
-**Custom icons without a meaning.** `icons.json` lists them in `customIconsWithoutMeaning`, computed by the site from the icon packages, so `icons.yaml` doesn't have them. When you read from the repo, use this list (as of 2026-11-16; the live file wins when you can read it, and if it differs tell the designer this list needs updating):
-- ns-solid: `ai-spark`, `arrows-repeat`, `broken-repeat`, `buildings`, `child-task`, `circle-completing`, `close`, `display-slash`, `double-exclamation`, `ear-listen`, `elaborate`, `grid-round`, `hangup`, `open`, `parent-task`, `shorten`, `sum`, `traffic-cone`
-- ns-light: `calendar-day`, `clipboard-list`, `cloud`, `credit-card`, `envelope`, `message`, `office-phone`, `route`, `star`, `wrench`
+**Custom icons without a meaning.** `icons.json` lists them in `customIconsWithoutMeaning`, computed by the site from the icon packages, so `icons.yaml` doesn't have them. When you read from the repo, a custom icon has a meaning only when an `icons.yaml` entry uses it: an ns-solid or ns-brands icon as its `icon` with that `pack`, an ns-light icon as the `icon` of a sidebar entry or of an entry with `light: true`. Every other icon of the packages, listed in the Custom icons section of the Iconography page, has no meaning yet.
 
 How to read well:
 - Read only the files the task needs, once per conversation, and reuse what you read. Copy needs the writing guidelines and the glossary; icons need the icon dictionary; colors need the colors (and the foundations for focus ring and elevation).
@@ -69,10 +67,23 @@ Decisions of the UX team that are already valid but not yet published on the sit
 | **Custom icons without an agreed meaning are proposed, not avoided**: when a meaning has no icon, propose to the designer both the fitting Nethesis custom icons of the `customIconsWithoutMeaning` list in `icons.json` and a free Font Awesome Solid icon; the designer chooses, then the meaning is added to the dictionary. Never use one without asking. | "Do not use the custom icons listed in customIconsWithoutMeaning" | `foundations.md` "Icons"; `components.md` §11; workflow step 4 |
 | **Status = icon + label, never a badge** (Nebula Figma) | site accessibility "A badge that says Expired"; `NeBadgeV2` described for statuses | `components.md` §1, §4; `patterns.md` §1 |
 | **Italian of `Something went wrong.` = `Qualcosa è andato storto.`** | no Italian given | Italian translations |
-| **Focus ring in the dark theme = `primary-200`** (token `Product Primary/<product>/Focus` dark) | `foundations.json` gives `ring-primary-500` for both themes | `foundations.md`; `figma-components.md` §1 |
-| **Elevation meanings** (Figma variables updated, site colors not re-exported yet): L0 main surfaces such as sidebar and top bar; L1 page and drawer background; L2 content on L1; L2 invert alternative content on L1 (cards); L3 content on L2; L4 content on L3. | old token descriptions in `colors.json` | `foundations.md` "Choosing colors" |
+| **Elevation meanings** (Figma variables updated, site colors not re-exported yet): L0 main surfaces such as sidebar and top bar; L1 page and drawer background; L2 content on L1; L2 invert alternative content on L1 (cards); L3 content on L2; L4 content on L3. | old token descriptions in `colors.json` | `foundations.md` "Surfaces by elevation" |
 
 Team rules from the Nebula Figma file that the site doesn't cover (not inconsistencies): kebab trigger = Icon button Tertiary (primary color), danger items last after a divider; table body cells Text/Secondary neutral Regular, headers Text/Primary neutral; empty states with a Solid icon and almost always a description (optional on the site, strongly recommended by the team); radio buttons always vertical; row action `Edit` (details in the edit drawer) with the name not clickable, `Details` only for a dedicated page. They are in `components.md` and `patterns.md`.
+
+**Company icons (My Nethesis).** Wherever a company is shown with an icon (table cells, detail rows, company cards and headers), use the Nebula Figma component **Rounded icon** (key `84fa9a263f38d5a303206999b1aad123d59d61e3`) with Type=Color and Product=My Nethesis: owner = `crown`, yellow; distributor = `globe`, Color=Pink; reseller = `city`, Color=Purple; customer = `building`, Color=Blue. Background `Surface/Rounded icon/Gray My Nethesis` (gray-200 / dark gray-700); icon `Icon/Rounded icon/<Color> My Nethesis` (Blue: blue-700 / dark blue-400; Purple: purple-700 / dark purple-400; Pink: pink-600 / dark pink-400; owner: yellow-600 / dark yellow-500, as in My Nethesis). Size 32 px in tables and card headers, 24 px in detail rows. In tables it is the `_element column` with Content=Avatar holding a Rounded icon. Prototype classes: `rounded-full bg-gray-200 dark:bg-gray-700` with the icon in the colors above. The Rounded icon is used, for example, in the Managed by column of the Distributors, Resellers and Customers tables, and in the Company column of the Users table.
+
+These places use the **plain icon** of the company type instead, without the rounded background, in the color of the type unless said otherwise:
+- **A badge**, such as the company of a system next to the page title: `NeBadgeV2` with the icon and the company name, in the Badge color of the company type (owner Yellow, distributor Pink, reseller Purple, customer Blue; Badge tokens of `site/colors.md`).
+- **The detail rows of the overview card**, the first card of a detail page: distributor, reseller, customer, system or application (recent team decision).
+- **Count columns** of the Distributors and Resellers tables: the icon of the counted type next to the number of resellers or customers.
+- **The Organization column of the add-ons report** (table by company).
+- **The compact rows of the support panel**, 12 px text under the system name: its company and its Managed by company.
+- **The logged user card** at the bottom of the sidebar: the icon of the user's company type in the color of its text, not of the type.
+
+Anywhere else, never a plain icon or an Avatar.
+
+**Card typography and spacing.** Card titles (e.g. `NethVoice licenses`, portal names) are 16 px Medium (`Size/text-base/Medium`); card descriptions and list rows inside cards are 14 px Regular (`Size/text-sm/Regular`). Keep at least 16 px between a card title and its counter: let the title wrap rather than reducing the gap.
 
 When you find a new inconsistency between the skill and the site, tell the user what differs and how to update the skill: say which hand-written files (`SKILL.md`, `references/components.md`, `patterns.md`, `foundations.md`) need the same change by hand.
 
@@ -97,10 +108,10 @@ Read what the task needs; don't load everything up front. "live" files are read 
 | live `writing-guidelines.md` | Any time you write, change or review user-facing text (English and Italian). |
 | live `glossary.json` | Choosing the word for an action or object, terms to avoid, Italian translations, product names. |
 | live `icons.json` | Choosing any icon: meaning → icon, icons to avoid, sidebar and custom icons. |
-| `references/foundations.md` | Using colors, surfaces and icons in a mockup; pending decisions on elevation and focus. |
+| `references/foundations.md` | Using colors, surfaces and icons in a mockup; pending decision on elevation. |
 | live `colors.json` | Exact semantic token and Tailwind classes for a color. |
 | live `foundations.json` | Exact typography, icon sizes, spacing, radius, focus ring, elevation, shadow values. |
-| live `accessibility.md` | Contrast, color, keyboard, focus, screen readers. |
+| live `accessibility.md` | Contrast, color, keyboard, focus, pointer and touch, screen readers. |
 | live `components.json` (vue-components) | What each Ne* component and pattern is for, deprecated → replacement, Storybook links. |
 | `vue-components/src/components/<Name>.vue` (repo) | Exact props/emits/slots of a Ne* component, only when the design depends on them. |
 | `references/figma-components.md` | Before drawing any component: specs read from the Nebula Figma file (side drawer, text input, radio, icon button, sidebar), focus rules, how to read a component that isn't there. |
@@ -138,6 +149,8 @@ Read what the task needs; don't load everything up front. "live" files are read 
 - [ ] Modals: action-led title, no questions; body names the object without quotes and states consequences; main button repeats the title verb; Cancel vs Close
 - [ ] Toasts: only for actions applied immediately whose result isn't already visible (none for NethSecurity pending changes); `<Object> created` / `<Object type> <name> has been created`
 - [ ] Filters: noun labels, Reset filters / Reset selection / Clear selection / Clear filter used as in the guidelines
+- [ ] Company icons = Rounded icon Type=Color, My Nethesis (owner crown yellow, distributor globe Pink, reseller city Purple, customer building Blue); plain icon only in the cases listed under "Company icons" (badge, overview card of a detail page, count columns, add-ons report, support panel, logged user card); never avatars
+- [ ] Card titles 16 px Medium, card descriptions and rows 14 px Regular, at least 16 px between card title and counter
 - [ ] Tables: header Text/Primary neutral, cells Text/Secondary neutral Regular; statuses as icon + label (no badges); row action Edit (or Details for a dedicated page); name not clickable; kebab = Tertiary icon button, Delete last after a divider
 - [ ] Forms: radio buttons stacked vertically; noun labels, optional fields marked (not required ones), `e.g.` placeholders, validation as instructions
 - [ ] Icons: the dictionary icon for each meaning, none from its "Avoid" list, missing meanings asked to the designer (with custom and Font Awesome candidates), the choice listed as a dictionary proposal, icon buttons with tooltip = accessible name
