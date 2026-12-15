@@ -8,7 +8,7 @@ All changes inherit the router's preflight, approval, active-call, verification,
 2. Discover the installed action and read its input schema and implementation, including transitive task calls, unit restarts, route/certificate writes, and events.
 3. Capture sanitized before-state, current supported configuration, health/restart counters, active calls/channels, route/certificate state, audit position, and rollback material.
 4. Build the smallest schema-valid payload. Preserve required current fields. Treat `configure-module`, CTI/integration, NethHotel, and rebranding changes as disruptive until source proves otherwise.
-5. Present exact impact, window, payload with secrets redacted, rollback and verification; obtain explicit approval.
+5. Present the impact, redacted payload, rollback and verification. Apply the timing rule in `../SKILL.md` and confirm the authorization covers this change.
 6. Run one change at a time. Stop on unexpected output/state; do not stack speculative fixes.
 7. Perform the complete verification from `../SKILL.md` and record rollback status.
 
@@ -26,7 +26,7 @@ Before restarting Asterisk, FreePBX, the proxy, RTPengine, CTI services that may
 
 Use the installed targeted action where available. Broad configuration can rewrite routes, proxy values, users, reports, certificates, and start/restart multiple services. For NAT, port, trunk, extension, and FreePBX changes, prefer supported UI/actions and Apply Config behavior over generated-file edits.
 
-For an upgrade, confirm release path and compatibility for both NethVoice and its node-local proxy, current backups, free capacity, active calls, maintenance window, installed update action/schema, and documented rollback feasibility. Snapshot versions/digests and restart counts. Afterward verify migrations, containers/units, Asterisk, route targets, certificates, CTI/provisioning/reports/Satellite conditions, audit evidence, and rollback availability.
+For an upgrade, confirm release path and compatibility for both NethVoice and its node-local proxy, current backups, free capacity, active calls, applicable impact window, installed update action/schema, and documented rollback feasibility. Snapshot versions/digests and restart counts. Afterward verify migrations, containers/units, Asterisk, route targets, certificates, CTI/provisioning/reports/Satellite conditions, audit evidence, and rollback availability.
 
 ## Backup, restore, and node loss
 
@@ -43,7 +43,7 @@ For recovery after node loss:
 
 ## Certificate recovery
 
-Determine which layer is broken and whether the certificate is requested, uploaded, node-local, or a container-imported copy. Prefer the installed certificate action/event or a narrowly scoped supported configuration action. Validate name assignment and expiry/state passively first; active handshakes require approval. Never display or copy a private key into command output. Certificate deletion/replacement can restart Traefik or telephony components and requires an impact window.
+Determine which layer is broken and whether the certificate is requested, uploaded, node-local, or a container-imported copy. Prefer the installed certificate action/event or a narrowly scoped supported configuration action. Validate name assignment and expiry/state passively first; active handshakes require approval. Never display or copy a private key into command output. Certificate deletion/replacement can restart Traefik or telephony components so check which instances share those components before applying the timing rule.
 
 ## Persistent proxy route repair
 
