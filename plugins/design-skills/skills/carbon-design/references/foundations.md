@@ -5,7 +5,7 @@ Working copy of the tokens of the Carbon Design System artifact (tokens.json); s
 ## Tokens
 
 - Name tokens with Carbon v10 names (`ui-01`, `interactive-01`, `text-02`, `support-04`…), the names used in `ns8-ui-lib` SCSS. Each token's usage note gives the Figma (Carbon v11-style) name used in the library, for example `ui-01` = `$layer-01`.
-- Color values follow the Figma library. Where `ns8-core` compiles a different value (`support-02`, `support-04`, `link-02`, `inverse-link`, `active-primary`, `active-tertiary`, `highlight`, `hover-ui`), the Figma value wins.
+- Color values follow the Figma library. Where `ns8-core` compiles a different value, the value in the table below wins and the code is to be aligned: `support-04` and `link-02` (#0090de in code), `active-primary` and `active-tertiary` (#0085b7 in code), `hover-ui` (#e5e5e5 in code, the Carbon v10 default; #e8e8e8 is the Gray 10 hover of Figma).
 - One light theme only. NS8 has no dark mode; the header and side navigation use the Carbon UI shell (Gray 100).
 
 ## Color
@@ -57,34 +57,34 @@ Working copy of the tokens of the Carbon Design System artifact (tokens.json); s
 | `icon-02` | #525252 | Secondary icons, overflow menu trigger. Figma: $icon-secondary. |
 | `icon-03` | #ffffff | Icons on interactive fills and on `inverse-02`. Figma: $icon-on-color, $icon-inverse. |
 | `link-01` | #00a2de | Links and ghost button text. Figma: $link-primary. |
-| `link-02` | #00a2de | Secondary links. Figma: $link-secondary. |
-| `inverse-link` | #78a9ff | Links on `inverse-02`. Figma: $link-inverse. |
+| `link-02` | #00a2de | Secondary links (ns8-core compiles #0090de). Figma: $link-secondary. |
+| `inverse-link` | #7cdcff | Links on `inverse-02`. Figma: $link-inverse. |
 | `visited-link` | #8a3ffc | Visited links. Figma: $link-visited. |
 | `field-01` | #f4f4f4 | Input fill inside white `ui-02` cards and modals. Figma: $field-01. |
 | `field-02` | #ffffff | Light input fill, used directly on the gray `ui-01` page. Figma: $field-02. |
 | `inverse-01` | #ffffff | Text on `inverse-02`. Figma: $text-inverse. |
 | `inverse-02` | #393939 | High-contrast surface: tooltips. Figma: $background-inverse. |
 | `support-01` | #da1e28 | Error status: icons, notification accent, invalid border. Figma: $support-error. |
-| `support-02` | #24a148 | Success status: `.ns-success`, healthy progress bar. Figma: $support-success. |
+| `support-02` | #198038 | Success status: `.ns-success`, healthy progress bar. Figma: $support-success. |
 | `support-03` | #f1c21b | Warning notification icon and accent. Figma: $support-warning. |
-| `support-04` | #0043ce | Information notification, `.ns-info`. Figma: $support-info. |
+| `support-04` | #00a2de | Information notification, `.ns-info` (ns8-core compiles #0090de). Figma: $support-info. |
 | `inverse-support-01` | #fa4d56 | Error on dark surfaces. Figma: $support-error-inverse. |
 | `inverse-support-02` | #42be65 | Success on dark surfaces. Figma: $support-success-inverse. |
 | `inverse-support-03` | #f1c21b | Warning on dark surfaces. Figma: $support-warning-inverse. |
-| `inverse-support-04` | #4589ff | Info on dark surfaces. Figma: $support-info-inverse. |
+| `inverse-support-04` | #55d1ff | Info on dark surfaces. Figma: $support-info-inverse. |
 | `overlay-01` | rgba(22, 22, 22, 0.5) | Modal backdrop. Figma: $overlay. |
 | `danger-01` | #da1e28 | Danger button fill, `.ns-error`. Figma: $button-danger-primary. |
 | `danger-02` | #da1e28 | Danger tertiary and ghost text. Figma: $button-danger-secondary. |
 | `focus` | #00a2de | Focus ring, 2px, on every focusable element (Blue NS, also for the Effects borders). |
 | `inverse-focus-ui` | #ffffff | Focus on `inverse-02`. Figma: $focus-inverse. |
 | `hover-primary` | #0094ca | Hover on `interactive-01`. Figma: $button-primary-hover. |
-| `active-primary` | #00a2de | Active on `interactive-01`. Figma: $button-primary-active. |
-| `hover-primary-text` | #0094ca | Hover on `link-01`. Figma: $link-primary-hover. |
+| `active-primary` | #0072a3 | Active on `interactive-01` (ns8-core compiles #0085b7). Figma: $button-primary-active. |
+| `hover-primary-text` | #0090de | Hover on `link-01`, from ns8-core. Figma: $link-primary-hover. |
 | `hover-secondary` | #4c4c4c | Hover on `interactive-02`. Figma: $button-secondary-hover. |
 | `active-secondary` | #6f6f6f | Active on `interactive-02`. Figma: $button-secondary-active. |
 | `hover-tertiary` | #0094ca | Hover on `interactive-03`. Figma: $button-tertiary-hover. |
-| `active-tertiary` | #00a2de | Active on `interactive-03`. Figma: $button-tertiary-active. |
-| `hover-ui` | #e8e8e8 | Hover on `ui-01`, `field-01`, ghost buttons. Figma: $layer-hover-01. |
+| `active-tertiary` | #0072a3 | Active on `interactive-03` (ns8-core compiles #0085b7). Figma: $button-tertiary-active. |
+| `hover-ui` | #e8e8e8 | Hover on `ui-01`, `field-01`, ghost buttons (ns8-core compiles #e5e5e5). Figma: $layer-hover-01 (Gray 10 hover). |
 | `hover-light-ui` | #e8e8e8 | Hover on `ui-02`, `field-02`. Figma: $layer-hover-02. |
 | `hover-row` | #e8e8e8 | Table row hover. |
 | `hover-selected-ui` | #cacaca | Hover on selected rows and items. Figma: $layer-selected-hover-01. |
@@ -98,7 +98,7 @@ Working copy of the tokens of the Carbon Design System artifact (tokens.json); s
 | `disabled-01` | #f4f4f4 | Disabled field and tile fill (Carbon v10; no Figma entry). |
 | `disabled-02` | #c6c6c6 | Disabled button fill and disabled borders. Figma: $button-disabled, $border-disabled. |
 | `disabled-03` | #8d8d8d | Disabled text on color. Figma: $text-on-color-disabled. |
-| `highlight` | #d0e2ff | Highlighted text and rows. Figma: $highlight. |
+| `highlight` | #caf1ff | Highlighted text and rows. Figma: $highlight. |
 | `decorative-01` | #e0e0e0 | Decorative dividers. |
 | `button-separator` | #e0e0e0 | Separator between fluid buttons in the modal footer. Figma: $button-separator. |
 | `skeleton-01` | #e5e5e5 | Skeleton fill for graphics. Figma: $skeleton-background. |
