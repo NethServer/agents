@@ -1,6 +1,6 @@
 ---
 name: "nebula-design"
-description: "Use when a designer asks to mock up, prototype or review the design of a page, flow or component of a Nethesis product that follows the Nebula Design System (NethSecurity, NethVoice admin, NethLink, NethService, My Nethesis), to prepare screens for developers or bring them into Figma, or to review UI copy, terms, icons or Italian translations outside a code project, such as in a mockup, a Figma frame or a list of strings. Not for writing, changing or reviewing the code of a frontend project, even from a mockup or a Figma link: use nebula-frontend. Not for NethServer 8 interfaces built with Carbon: use carbon-design (coming soon)."
+description: "Use when a designer asks to mock up, prototype or review the design of a page, flow or component of a Nethesis product that follows the Nebula Design System (NethSecurity, NethVoice admin, NethLink, NethService, My Nethesis, NethServer 8 User Portal), to prepare screens for developers or bring them into Figma, or to review UI copy, terms, icons or Italian translations outside a code project, such as in a mockup, a Figma frame or a list of strings. Not for writing, changing or reviewing the code of a frontend project, even from a mockup or a Figma link: use nebula-frontend. Not for NethServer 8 interfaces built with Carbon: use carbon-design."
 ---
 
 # Nebula Design System (NDS): mockups and prototypes
@@ -91,9 +91,9 @@ When you find a new inconsistency between the skill and the site, tell the user 
 
 | Signal | Design system |
 |---|---|
-| NethSecurity, NethVoice admin, NethLink, NethService, My Nethesis; `@nethesis/vue-components`, Vue 3, Tailwind; `Ne*` | **Nebula Design System** (this skill) |
-| NethServer 8 (cluster admin, nodes, NS8 apps/modules, CrowdSec module of NS8); `@nethserver/ns8-ui-lib`, `@carbon/vue`, Vue 2; `Ns*`, `cv-*`, `bx--` | Carbon Design System: use the **carbon-design** skill (coming soon to the `design-skills` plugin; until then, say that NS8 is out of scope for this skill). Only the NDS writing guidelines and glossary apply to NS8 |
-| NethVoice CTI (React), NS8 User Portal | Neither for now: say it is out of scope and ask |
+| NethSecurity, NethVoice admin, NethLink, NethService, My Nethesis, NS8 User Portal; `@nethesis/vue-components`, Vue 3, Tailwind; `Ne*` | **Nebula Design System** (this skill) |
+| NethServer 8, except the User Portal (cluster admin, nodes, NS8 apps/modules, CrowdSec module of NS8); `@nethserver/ns8-ui-lib`, `@carbon/vue`, Vue 2; `Ns*`, `cv-*`, `bx--` | Carbon Design System: use the **carbon-design** skill, in this plugin. Only the NDS writing guidelines and glossary apply to NS8, and `carbon-design` reads them |
+| NethVoice CTI (React) | Neither for now: say it is out of scope and ask |
 
 NethSecurity has no Carbon features. If signals contradict each other, stop and ask: never mix `Ne*`/Tailwind with `Ns*`/Carbon. In Claude, use the **Nebula Design System** artifact as the design system of mockups and designs, never the Carbon one or another default.
 
