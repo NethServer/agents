@@ -1,6 +1,6 @@
 ---
 name: "carbon-design"
-description: "Use when a designer asks to mock up, prototype or review the design of a page, flow or component of NethServer 8 (NS8), which is built with Carbon: the cluster admin, node and cluster pages, NS8 applications and modules such as CrowdSec, even when NS8 or Carbon is not named; to prepare NS8 screens for developers or bring them into Figma; or to review NS8 labels and UI copy outside a code project, such as in a mockup, a Figma frame or a list of strings. Not for writing, changing or reviewing the code of an NS8 module or of ns8-core, its interface text and translation files included: use nethserver-ns8-module or nethserver-ns8-core, and nebula-frontend for the text. Not for NethSecurity, NethVoice, NethLink, NethService or My Nethesis: use nebula-design. Not for the NS8 User Portal."
+description: "Use when a designer asks to mock up, prototype or review the design of a page, flow or component of NethServer 8 (NS8), which is built with Carbon: the cluster admin, node and cluster pages, NS8 applications and modules such as CrowdSec, even when NS8 or Carbon is not named; to prepare NS8 screens for developers or bring them into Figma; or to review NS8 labels and UI copy outside a code project, such as in a mockup, a Figma frame or a list of strings. Not for writing, changing or reviewing the code of an NS8 module or of ns8-core, its interface text and translation files included: use nethserver-ns8-module or nethserver-ns8-core, and nebula-frontend for the text. Not for the NS8 User Portal, which uses Nebula, nor for NethSecurity, NethVoice, NethLink, NethService or My Nethesis: use nebula-design."
 ---
 
 # Carbon Design System (NS8): mockups and prototypes
@@ -28,8 +28,8 @@ The Storybooks are built in the browser, so fetching their pages returns nothing
 |---|---|
 | NethServer 8: cluster admin, nodes, NS8 apps/modules, CrowdSec module of NS8; `@nethserver/ns8-ui-lib`, `@carbon/vue`, `carbon-components`, Vue 2; `Ns*`, `cv-*`, `bx--` | **Carbon Design System** (this skill), for designs and copy outside a code project |
 | Code in an NS8 project: an `ns8-*` module repository (`imageroot/` + `ui/`) or ns8-core | `nethserver-ns8-module` or `nethserver-ns8-core`; `nebula-frontend` for the interface text |
-| NethSecurity, NethVoice admin, NethLink, NethService, My Nethesis; `@nethesis/vue-components`, Vue 3, Tailwind; `Ne*` | Nebula Design System: use the **nebula-design** skill |
-| NS8 User Portal, NethVoice CTI (React) | Neither for now: say it is out of scope and ask |
+| NethSecurity, NethVoice admin, NethLink, NethService, My Nethesis, NS8 User Portal; `@nethesis/vue-components`, Vue 3, Tailwind; `Ne*` | Nebula Design System: use the **nebula-design** skill |
+| NethVoice CTI (React) | Neither for now: say it is out of scope and ask |
 
 NethSecurity has no Carbon features. If signals contradict each other, stop and ask: never mix `Ns*`/Carbon with `Ne*`/Tailwind. In Claude, use the **Carbon Design System** artifact as the design system of mockups and designs, never the Nebula one and never another design system set as default.
 
