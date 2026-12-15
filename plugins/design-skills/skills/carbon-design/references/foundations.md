@@ -5,7 +5,7 @@ Working copy of the tokens of the Carbon Design System artifact (tokens.json); s
 ## Tokens
 
 - Name tokens with Carbon v10 names (`ui-01`, `interactive-01`, `text-02`, `support-04`…), the names used in `ns8-ui-lib` SCSS. Each token's usage note gives the Figma (Carbon v11-style) name used in the library, for example `ui-01` = `$layer-01`.
-- Color values follow the Figma library. Where `ns8-core` compiles a different value, the value in the table below wins and the code is to be aligned: `support-04` and `link-02` (#0090de in code), `active-primary` and `active-tertiary` (#0085b7 in code), `hover-ui` (#e5e5e5 in code, the Carbon v10 default; #e8e8e8 is the Gray 10 hover of Figma).
+- Color values follow the Figma library. Where `ns8-core` compiles a different value, the value in the table below wins and the code is to be aligned: `support-04` and `link-02` (#0090de in code), `active-primary` and `active-tertiary` (#0085b7 in code), `hover-primary-text` (#0090de in code), `hover-ui` (#e5e5e5 in code, the Carbon v10 default; #e8e8e8 is the Gray 10 hover of Figma).
 - One light theme only. NS8 has no dark mode; the header and side navigation use the Carbon UI shell (Gray 100).
 
 ## Color
@@ -79,7 +79,7 @@ Working copy of the tokens of the Carbon Design System artifact (tokens.json); s
 | `inverse-focus-ui` | #ffffff | Focus on `inverse-02`. Figma: $focus-inverse. |
 | `hover-primary` | #0094ca | Hover on `interactive-01`. Figma: $button-primary-hover. |
 | `active-primary` | #0072a3 | Active on `interactive-01` (ns8-core compiles #0085b7). Figma: $button-primary-active. |
-| `hover-primary-text` | #0090de | Hover on `link-01`, from ns8-core. Figma: $link-primary-hover. |
+| `hover-primary-text` | #0081b0 | Hover on `link-01` (ns8-core compiles #0090de). Figma: $link-primary-hover. |
 | `hover-secondary` | #4c4c4c | Hover on `interactive-02`. Figma: $button-secondary-hover. |
 | `active-secondary` | #6f6f6f | Active on `interactive-02`. Figma: $button-secondary-active. |
 | `hover-tertiary` | #0094ca | Hover on `interactive-03`. Figma: $button-tertiary-hover. |
