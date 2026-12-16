@@ -156,7 +156,7 @@ Read what the task needs; don't load everything up front. "live" files are read 
 - [ ] Card titles 16 px Medium, card descriptions and rows 14 px Regular, at least 16 px between card title and counter
 - [ ] Tables: header Text/Primary neutral, cells Text/Secondary neutral Regular; statuses as icon + label (no badges); row action Edit (or Details for a dedicated page); name not clickable; kebab = Tertiary icon button, Delete last after a divider
 - [ ] Forms: radio buttons stacked vertically; noun labels, optional fields marked (not required ones), `e.g.` placeholders, validation as instructions
-- [ ] Icons: the dictionary icon for each meaning, none from its "Avoid" list, missing meanings asked to the designer (with custom and Font Awesome candidates), the choice listed as a dictionary proposal, icon buttons with tooltip = accessible name
+- [ ] Icons: the dictionary icon for each meaning, none from its "Avoid" list, missing meanings asked to the designer (with custom and Font Awesome candidates), the choice listed as a dictionary proposal, icon buttons with tooltip = accessible name, except the common icon buttons (no tooltip)
 - [ ] Surfaces by elevation: page and drawer L1, cards L2 invert, sidebar and top bar L0 (pending decision)
 - [ ] Colors from semantic tokens; Rose for error/danger; color never the only signal; no opacity on text; archived/off items not dimmed
 - [ ] Glossary terms and product names spelled exactly (Threat Shield, MultiWAN, My Nethesis, Unit, Sign in…)

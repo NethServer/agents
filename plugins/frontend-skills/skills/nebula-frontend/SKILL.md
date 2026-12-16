@@ -96,7 +96,8 @@ the JSON files with `jq`: a tool that summarizes a page loses the field names.
   an icon it lists under `avoid`. For a meaning it does not list, a Font Awesome Solid icon that
   no other meaning uses. An icon next to a text label gets `aria-hidden="true"`; an icon
   without text needs an accessible label, and a tooltip unless it is a common icon button: the
-  row or card menu (ellipsis), a chevron that opens a menu or expands, the X that closes.
+  row or card menu (ellipsis), a chevron that opens a menu or expands, the X that closes a
+  modal, a drawer or a notification.
 - Import each icon from the package of its pack and pass the imported object to
   `FontAwesomeIcon`:
 

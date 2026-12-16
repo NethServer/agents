@@ -29,7 +29,7 @@ If this file disagrees with the site or Storybook, the site wins for text, icons
 |---|---|---|
 | Trigger an action | `NeButton` | a hand-styled `<button>`, a click on a `div` or a row |
 | Go to another page or an external site | `NeLink` with an `href` (or a button labelled `Go to …` / `Open …`) | `NeButton` styled as a link; `NeLink` without `href` for an action (use a Tertiary `NeButton`) |
-| Compact familiar action in table/toolbar/card | `NeButton` icon-only + `NeTooltip` | icon without tooltip |
+| Compact familiar action in table/toolbar/card | `NeButton` icon-only + `NeTooltip` | icon without tooltip, except the common icon buttons of "Buttons and actions" in `site/writing-guidelines.md` |
 | Menu of actions (kebab) of a row, card or page | `NeDropdown` | `NeDropdownFilterV2` |
 | Main action with alternatives or other ways to do it, such as the addresses a system opens at | `NeSplitButton` (versions after 3.18.0) | `NeButton` next to a `NeDropdown` |
 | Filter a table/list by a data category | `NeDropdownFilterV2` | `NeDropdown`, deprecated `NeDropdownFilter` |
@@ -79,7 +79,7 @@ Kinds and labels: "Buttons and actions" in `site/writing-guidelines.md`; icons b
 
 ## 3. Icon button — `NeButton` icon-only + `NeTooltip`
 
-Shape (Figma "Icon button"): square 36×36, padding 10, radius 6, icon 16 px; kinds Primary, Secondary, Tertiary (plus AI Light / AI Dark in Figma); hover fills the whole square. No Danger variant: a destructive icon button is Tertiary and opens a confirmation. Build it as Storybook does: the `NeButton` "Icon Only" story wrapped in `NeTooltip` with `trigger-event="mouseenter focus"` (the default `click` is wrong for icon buttons), and an `aria-label` equal to the tooltip. Tooltip text and accessible name: `site/accessibility.md` and "Buttons and actions" in the guidelines.
+Shape (Figma "Icon button"): square 36×36, padding 10, radius 6, icon 16 px; kinds Primary, Secondary, Tertiary (plus AI Light / AI Dark in Figma); hover fills the whole square. No Danger variant: a destructive icon button is Tertiary and opens a confirmation. Build it as Storybook does: the `NeButton` "Icon Only" story wrapped in `NeTooltip` with `trigger-event="mouseenter focus"` (the default `click` is wrong for icon buttons), and an `aria-label` equal to the tooltip. The common icon buttons (row or card menu, a chevron that opens a menu or expands a section, the X that closes a modal, a drawer or a notification) have the `aria-label` but no tooltip. Tooltip text, accessible name and the list of common icon buttons: `site/accessibility.md` and "Buttons and actions" in the guidelines.
 
 ### Kebab menu (team rule from the Nebula Figma file)
 
