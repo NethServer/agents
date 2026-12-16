@@ -34,7 +34,7 @@ Figma variables are updated, `site/colors.md` still has the old descriptions unt
 
 **Where to take them:** from the Nebula Design System artifact, `project/assets/icons/icon-data.js` (Solid, Light and Nethesis custom icons as SVG, names in PascalCase, Light variants ending in `Light`: `block-brick-fire` → `BlockBrickFire`, inactive sidebar `HouseLight`), or the `Icon` component of its bundle. Never placeholders, never Font Awesome from the internet (it lacks the Light and custom icons).
 
-Which icon: the meaning in `site/icons.md`, respecting its "Avoid" column. When a meaning is missing, **ask the designer before choosing** (pending decision): propose the fitting Nethesis custom icons that have no meaning yet (`customIconsWithoutMeaning`; reading from the repo, see `SKILL.md`) and a Font Awesome Solid icon that no other meaning uses. Once chosen, the meaning goes to the dictionary.
+Which icon: the meaning in `site/icons.md`, respecting its "Avoid" column. When a meaning is missing, a new icon is allowed, as `site/icons.md` says; **ask the designer before choosing**: propose the fitting Nethesis custom icons that have no meaning yet (`customIconsWithoutMeaning`; reading from the repo, see `SKILL.md`) and a Font Awesome Solid icon that no other meaning uses. Point out the choice in your answer, so that the UX team can review it and add the meaning to the dictionary.
 
 ## AI
 

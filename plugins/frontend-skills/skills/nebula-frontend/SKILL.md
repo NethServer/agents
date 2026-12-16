@@ -93,8 +93,9 @@ the JSON files with `jq`: a tool that summarizes a page loses the field names.
   or `font-bold`.
 - Icons: the icon that https://nethesis.github.io/nebula-design-system/icons.json gives for the
   meaning (create, edit, delete, download, status…), from the package of its `pack`, and never
-  an icon it lists under `avoid`. For a meaning it does not list, a Font Awesome Solid icon that
-  no other meaning uses. An icon next to a text label gets `aria-hidden="true"`; an icon
+  an icon it lists under `avoid`. For a meaning it does not list, a new icon: a Font Awesome
+  Solid icon that no other meaning uses, or a custom icon of `customIconsWithoutMeaning`. Point
+  it out in your answer and in the pull request, so that the UX team can review it. An icon next to a text label gets `aria-hidden="true"`; an icon
   without text needs an accessible label, and a tooltip unless it is a common icon button: the
   row or card menu (ellipsis), a chevron that opens a menu or expands, the X that closes a
   modal, a drawer or a notification.

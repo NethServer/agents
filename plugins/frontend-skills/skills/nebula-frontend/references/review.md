@@ -60,8 +60,9 @@ it once for the project with a few examples, not line by line.
   styles of `foundations.json`.
 - **Icons**: icons not from Font Awesome Solid or the Nethesis packages; icons not imported
   one by one (whole packs, `library.add()`, names as strings); an icon that differs from the one
-  `icons.json` gives for that meaning, or that it lists under `avoid`; custom icons listed under
-  `customIconsWithoutMeaning`; a `circle-*` icon inside a badge; decorative icons without
+  `icons.json` gives for that meaning, or that it lists under `avoid`; a new icon, for a meaning
+  that `icons.json` does not list, that the pull request does not point out (a new icon is
+  allowed: report it so that the UX team can review it); a `circle-*` icon inside a badge; decorative icons without
   `aria-hidden="true"`; icon-only buttons without an accessible label, or without a tooltip
   when they are not common icon buttons (the row or card menu, a chevron that opens a menu or
   expands, the X that closes a modal, a drawer or a notification), as in Buttons and actions of
