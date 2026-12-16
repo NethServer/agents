@@ -21,14 +21,12 @@ Each product has its own primary palette (NethSecurity Cyan, NethVoice Emerald, 
 
 Some products define `@utility` classes on these tokens (NethSecurity `src/assets/main.css`: `text-primary-neutral`, `text-secondary-neutral`…). When building inside such a repo, prefer them to raw pairs.
 
-## Surfaces by elevation (pending decision)
+## Surfaces by elevation
 
-Figma variables are updated, `site/colors.md` still has the old descriptions until the colors are re-exported:
-- L0 `bg-white dark:bg-gray-950`: first and main surfaces such as sidebar and top bar
-- L1 `bg-gray-50 dark:bg-gray-900`: page background, drawer background (`NeSideDrawer` already uses it)
-- L2 `bg-gray-100 dark:bg-gray-800`: content on L1 (default background of `NeEmptyState`)
-- L2 invert `bg-white dark:bg-gray-950`: alternative content on L1, such as cards (`NeCard` default) and the empty states of the Storybook patterns
-- L3 `bg-gray-200 dark:bg-gray-700`: content on L2; L4 `bg-gray-300 dark:bg-gray-600`: content on L3
+The use and the classes of each level are in `site/foundations.md` (`elevationAndShadow.elevation`). In the components:
+- L1: the background of `NeSideDrawer`.
+- L2: the default background of `NeEmptyState`.
+- L2 invert: `NeCard` by default, and the empty states of the Storybook patterns.
 
 ## Icons in mockups
 

@@ -66,7 +66,6 @@ Decisions of the UX team that are already valid but not yet published on the sit
 | Decision | Instead of (site today) | Where the skill applies it |
 |---|---|---|
 | **Italian of `Something went wrong.` = `Qualcosa è andato storto.`** | no Italian given | Italian translations |
-| **Elevation meanings** (Figma variables updated, site colors not re-exported yet): L0 main surfaces such as sidebar and top bar; L1 page and drawer background; L2 content on L1; L2 invert alternative content on L1 (cards); L3 content on L2; L4 content on L3. | old token descriptions in `colors.json` | `foundations.md` "Surfaces by elevation" |
 
 Team rules from the Nebula Figma file that the site doesn't cover (not inconsistencies): kebab trigger = Icon button Tertiary (primary color), danger items last after a divider; table body cells Text/Secondary neutral Regular, headers Text/Primary neutral; empty states with a Solid icon and almost always a description (optional on the site, strongly recommended by the team); radio buttons always vertical; row action `Edit` (details in the edit drawer) with the name not clickable, `Details` only for a dedicated page. They are in `components.md` and `patterns.md`.
 
@@ -107,7 +106,7 @@ Read what the task needs; don't load everything up front. "live" files are read 
 | live `writing-guidelines.md` | Any time you write, change or review user-facing text (English and Italian). |
 | live `glossary.json` | Choosing the word for an action or object, terms to avoid, Italian translations, product names. |
 | live `icons.json` | Choosing any icon: meaning → icon, icons to avoid, sidebar and custom icons. |
-| `references/foundations.md` | Using colors, surfaces and icons in a mockup; pending decision on elevation. |
+| `references/foundations.md` | Using colors, surfaces and icons in a mockup; surfaces by elevation. |
 | live `colors.json` | Exact semantic token and Tailwind classes for a color. |
 | live `foundations.json` | Exact typography, icon sizes, spacing, radius, focus ring, elevation, shadow values. |
 | live `accessibility.md` | Contrast, color, keyboard, focus, pointer and touch, screen readers. |
@@ -155,7 +154,7 @@ Read what the task needs; don't load everything up front. "live" files are read 
 - [ ] Tables: header Text/Primary neutral, cells Text/Secondary neutral Regular; statuses as icon + label, badges only where they don't fit; row action Edit (or Details for a dedicated page); name not clickable; kebab = Tertiary icon button, Delete last after a divider
 - [ ] Forms: radio buttons stacked vertically; noun labels, optional fields marked (not required ones), `e.g.` placeholders, validation as instructions
 - [ ] Icons: the dictionary icon for each meaning, none from its "Avoid" list, missing meanings asked to the designer (with custom and Font Awesome candidates), the choice listed as a dictionary proposal, icon buttons with tooltip = accessible name, except the common icon buttons (no tooltip)
-- [ ] Surfaces by elevation: page and drawer L1, cards L2 invert, sidebar and top bar L0 (pending decision)
+- [ ] Surfaces by elevation: page and drawer L1, cards L2 invert, sidebar and top bar L0
 - [ ] Colors from semantic tokens; Rose for error/danger; color never the only signal; no opacity on text; archived/off items not dimmed
 - [ ] Glossary terms and product names spelled exactly (Threat Shield, MultiWAN, My Nethesis, Unit, Sign in…)
 - [ ] Copy: sentence case, punctuation rules, `…` for in-progress text, space between number and unit
