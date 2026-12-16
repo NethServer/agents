@@ -34,7 +34,7 @@ If this file disagrees with the site or Storybook, the site wins for text, icons
 | Main action with alternatives or other ways to do it, such as the addresses a system opens at | `NeSplitButton` (versions after 3.18.0) | `NeButton` next to a `NeDropdown` |
 | Filter a table/list by a data category | `NeDropdownFilterV2` | `NeDropdown`, deprecated `NeDropdownFilter` |
 | Sort a table/list | `NeSortDropdown` (neutral trigger `Sort` + `chevron-down`, never Primary or the product color) | custom select, a Secondary `NeButton` as trigger |
-| Status of an object (Enabled, Disabled, Expired…) | icon + label (team rule, §4) | badge, colored text alone, a colored dot alone |
+| Status of an object (Enabled, Disabled, Expired…) | icon + label, a badge only where they don't fit (§4) | colored text alone, a colored dot alone |
 | Category, role, type; removable selected item | `NeBadgeV2` | deprecated `NeBadge` |
 | Picture or initials of a user | `NeAvatar` | |
 | Page or list with nothing to show | `NeEmptyState` | plain paragraph |
@@ -94,7 +94,7 @@ Header cells in `Text/Primary neutral`; **every body cell, including the first c
 
 ## 4. Badge — `NeBadgeV2` and statuses
 
-- **Team rule (pending decision): never use a badge for a status.** A status is always **icon + label**: the status icon of `site/icons.md` in its Icon token color (`site/colors.md`), followed by the label in `Text/Primary neutral` (or `Text/Secondary neutral`). The site's accessibility page and the `NeBadgeV2` description in Storybook still mention badges for statuses.
+- **A status is icon + label when possible**, as `site/accessibility.md` says: the status icon of `site/icons.md` in its Icon token color (`site/colors.md`), followed by the label in `Text/Primary neutral` (or `Text/Secondary neutral`). A badge is fine where an icon and a label don't fit or don't suit the layout.
 - Badges only for a category, role or type, for the company an object belongs to (My Nethesis: plain company icon + name, in the color of the company type, as in "Company icons" in `SKILL.md`) and for selected removable items; colors from the Badge tokens of `site/colors.md`, same color = same meaning, never color for variety.
 
 ---

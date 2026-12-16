@@ -66,7 +66,6 @@ Decisions of the UX team that are already valid but not yet published on the sit
 | Decision | Instead of (site today) | Where the skill applies it |
 |---|---|---|
 | **Custom icons without an agreed meaning are proposed, not avoided**: when a meaning has no icon, propose to the designer both the fitting Nethesis custom icons of the `customIconsWithoutMeaning` list in `icons.json` and a free Font Awesome Solid icon; the designer chooses, then the meaning is added to the dictionary. Never use one without asking. | "Do not use the custom icons listed in customIconsWithoutMeaning" | `foundations.md` "Icons"; `components.md` §11; workflow step 4 |
-| **Status = icon + label, never a badge** (Nebula Figma) | site accessibility "A badge that says Expired"; `NeBadgeV2` described for statuses | `components.md` §1, §4; `patterns.md` §1 |
 | **Italian of `Something went wrong.` = `Qualcosa è andato storto.`** | no Italian given | Italian translations |
 | **Elevation meanings** (Figma variables updated, site colors not re-exported yet): L0 main surfaces such as sidebar and top bar; L1 page and drawer background; L2 content on L1; L2 invert alternative content on L1 (cards); L3 content on L2; L4 content on L3. | old token descriptions in `colors.json` | `foundations.md` "Surfaces by elevation" |
 
@@ -154,7 +153,7 @@ Read what the task needs; don't load everything up front. "live" files are read 
 - [ ] Filters: noun labels, Reset filters / Reset selection / Clear selection / Clear filter used as in the guidelines
 - [ ] Company icons = Rounded icon Type=Color, My Nethesis (owner crown yellow, distributor globe Pink, reseller city Purple, customer building Blue); plain icon only in the cases listed under "Company icons" (badge, overview card of a detail page, count columns, add-ons report, support panel, logged user card); never avatars
 - [ ] Card titles 16 px Medium, card descriptions and rows 14 px Regular, at least 16 px between card title and counter
-- [ ] Tables: header Text/Primary neutral, cells Text/Secondary neutral Regular; statuses as icon + label (no badges); row action Edit (or Details for a dedicated page); name not clickable; kebab = Tertiary icon button, Delete last after a divider
+- [ ] Tables: header Text/Primary neutral, cells Text/Secondary neutral Regular; statuses as icon + label, badges only where they don't fit; row action Edit (or Details for a dedicated page); name not clickable; kebab = Tertiary icon button, Delete last after a divider
 - [ ] Forms: radio buttons stacked vertically; noun labels, optional fields marked (not required ones), `e.g.` placeholders, validation as instructions
 - [ ] Icons: the dictionary icon for each meaning, none from its "Avoid" list, missing meanings asked to the designer (with custom and Font Awesome candidates), the choice listed as a dictionary proposal, icon buttons with tooltip = accessible name, except the common icon buttons (no tooltip)
 - [ ] Surfaces by elevation: page and drawer L1, cards L2 invert, sidebar and top bar L0 (pending decision)

@@ -71,7 +71,8 @@ with their Storybook links and the code of their stories.
   deletions that lose a lot of data. Products where Delete is a soft delete, which keeps the
   object so that it can be restored, such as My Nethesis, follow the "Delete and destroy
   confirmation" of the writing guidelines.
-- **A status** (enabled, expired, online…): `NeBadgeV2`.
+- **A status** (enabled, expired, online…): its icon followed by its label when possible,
+  `NeBadgeV2` where they don't fit, as in https://nethesis.github.io/nebula-design-system/accessibility.md.
 - **A count** next to a label, such as the rows of a tab or the options selected in a filter:
   `NeBadgeV2` of size `xs`, gray unless the count has a meaning of its own.
 - **Buttons that start an action**: `NeButton` with the `kind` its story uses for that role, and
