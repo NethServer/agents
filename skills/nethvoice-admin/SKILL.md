@@ -11,11 +11,13 @@ metadata:
 
 # NethVoice production administration
 
-Use this skill as the NethVoice layer on top of `nethserver-admin`. Read only the references needed for the incident.
+Read only the references needed for the incident.
 
 ## Foundation gate
 
-Before SSH, shell, `api-cli`, `runagent`, or any NS8 operation:
+For read-only Pointer queries, confirm the user has authorized the SOS session for the named target and follow the [metrics reference](references/metrics.md#bounded-pointer-queries).
+
+Before direct NS8 operations via SSH, shell, `api-cli`, or `runagent`, or before making changes to NS8:
 
 1. Activate `nethserver-admin` and follow its target, access, action-discovery, logging, and post-change rules.
 2. If `nethserver-admin` is unavailable or cannot be loaded, stop safely. Report that the required NS8 operations layer is missing; do not improvise commands from this skill.
@@ -51,6 +53,7 @@ When the user identifies an isolated test instance in the request or in their wo
 | --- | --- |
 | Components, node-local proxy topology, dependencies, dynamic ports, routes, certificates, expected and conditional services | `references/architecture.md` |
 | Symptom-led diagnosis for registration, trunks, calls, audio/RTP, WebRTC, CTI, Janus, Tancredi, reports, Satellite, LDAP, databases, certificates, or NAT; bounded logs | `references/diagnostics.md` |
+| Historical PBX activity, service and collector health, and proxy trunk status in Prometheus | [Metrics](references/metrics.md) |
 | Configuration, upgrade, backup/restore, certificate or service recovery, rollback, active-call gates, and all break-glass work | `references/repair-and-lifecycle.md` |
 | Any logs, databases, traces, recordings, transcripts, credentials, API keys, integrations, or customer-identifying evidence | `references/sensitive-data.md` |
 | Authorized development/testing only: real SIP clients, manual answer, no-answer, busy, queue routing assertions, fixture lifecycle and JSON reports | `references/automated-sip-tests.md` |

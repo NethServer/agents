@@ -2,6 +2,8 @@
 
 Read `sensitive-data.md` before collecting communications evidence. Stay passive until evidence identifies a narrower test and the user approves its impact.
 
+For historical calls, endpoint states, service health, restarts, or proxy trunk status, use the [telemetry reference](metrics.md) to scope and interpret the metrics before collecting a current snapshot.
+
 ## Safe evidence ladder
 
 1. Establish host, node, module placement, installed images/versions, incident window, affected direction/users/features, and whether calls are active.
