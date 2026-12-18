@@ -13,7 +13,7 @@ The line between them: this skill produces designs (mockups, prototypes, Figma s
 
 In this order:
 1. **ns8-ui-lib** — the `Ns*` components: Storybook https://nethserver.github.io/ns8-ui-lib/ and the repo `NethServer/ns8-ui-lib` (`src/lib-components/<Name>.vue`).
-2. **Carbon v10** — the `cv-*` components and the visual style: https://v10.carbondesignsystem.com/ and the Carbon Components Vue Storybook https://vue.carbondesignsystem.com/vue2/.
+2. **Carbon v10** — the `cv-*` components and the visual style: https://v10.carbondesignsystem.com/ and the Carbon Components Vue Storybook https://nethserver.github.io/carbon-components-vue/.
 3. **ns8-core** (`core/ui`) — the existing screens, the page anatomy and the existing strings.
 4. **The Figma library "Carbon Design System - Nethesis"** (file key `VNM2VZZ1NgPhbvZ51r3eF2`) — the designs; its color values win over the ones compiled in ns8-core.
 5. **For text, the writing guidelines and the glossary of the Nebula Design System**, which apply to NS8 too: `references/writing.md` says how to read them.
