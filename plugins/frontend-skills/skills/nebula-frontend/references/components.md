@@ -46,6 +46,10 @@ with their Storybook links and the code of their stories.
   (`<table>PageSize`), as "Tables" in the Layout page says. Use what the project already has (in
   My Nethesis, `loadPageSizeFromStorage` and `savePageSizeToStorage`). A new size, a search or
   a filter brings the table back to its first page.
+- **Order of the filters of a table**: when the options of a filter depend on another filter,
+  put the filters after the search field in that order, each one after the filters it depends
+  on, as "Tables" in the Layout page recommends. A recommendation, not a rule: a filter used
+  much more often can come first.
 - **A dashboard**: a grid of `NeCard` cards, counters, charts or other statistics, as
   "Dashboard" in the Layout page says: the icon and the title in the `title` slot, the number of
   a counter in the `topRight` slot. Use what the project already has (in My Nethesis,
@@ -67,7 +71,9 @@ with their Storybook links and the code of their stories.
   deletions that lose a lot of data. Products where Delete is a soft delete, which keeps the
   object so that it can be restored, such as My Nethesis, follow the "Delete and destroy
   confirmation" of the writing guidelines.
-- **A status** (enabled, expired, online…): `NeBadgeV2`.
+- **A status** (enabled, expired, online…): its icon followed by its label. `NeBadgeV2` only in
+  the two cases of https://nethesis.github.io/nebula-design-system/accessibility.md: a status next
+  to the name of an object, in the same cell or line, and the severity of an alert.
 - **A count** next to a label, such as the rows of a tab or the options selected in a filter:
   `NeBadgeV2` of size `xs`, gray unless the count has a meaning of its own.
 - **Buttons that start an action**: `NeButton` with the `kind` its story uses for that role, and
@@ -92,7 +98,8 @@ with their Storybook links and the code of their stories.
 ## Forms
 
 - Every field has a `label`. Show validation errors through `invalidMessage`, not with separate
-  text, and helper text through `helperText`.
+  text, helper text through `helperText`, and the tooltip of a field through the `tooltip` slot,
+  with an `NeTooltip` inside.
 - Validate with the library and the helpers the project already uses (valibot in My Nethesis
   and NethSecurity): find an existing form and follow it.
 - When the validation fails, move the focus to the first invalid field with `focusElement` of
@@ -100,8 +107,8 @@ with their Storybook links and the code of their stories.
 - An error that is not about one field, such as a failed save, goes in an
   `NeInlineNotification` (*Inline error notification* pattern).
 - For a new password, follow the *New password form* pattern.
-- The texts of labels, helper texts and validation messages follow the "Forms" section of the
-  writing guidelines (`references/text.md`).
+- The texts of labels, helper texts, tooltips of fields and validation messages follow the
+  "Forms" section of the writing guidelines (`references/text.md`).
 
 ## Finding what exists
 

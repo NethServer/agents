@@ -21,20 +21,18 @@ Each product has its own primary palette (NethSecurity Cyan, NethVoice Emerald, 
 
 Some products define `@utility` classes on these tokens (NethSecurity `src/assets/main.css`: `text-primary-neutral`, `text-secondary-neutral`…). When building inside such a repo, prefer them to raw pairs.
 
-## Surfaces by elevation (pending decision)
+## Surfaces by elevation
 
-Figma variables are updated, `site/colors.md` still has the old descriptions until the colors are re-exported:
-- L0 `bg-white dark:bg-gray-950`: first and main surfaces such as sidebar and top bar
-- L1 `bg-gray-50 dark:bg-gray-900`: page background, drawer background (`NeSideDrawer` already uses it)
-- L2 `bg-gray-100 dark:bg-gray-800`: content on L1 (default background of `NeEmptyState`)
-- L2 invert `bg-white dark:bg-gray-950`: alternative content on L1, such as cards (`NeCard` default) and the empty states of the Storybook patterns
-- L3 `bg-gray-200 dark:bg-gray-700`: content on L2; L4 `bg-gray-300 dark:bg-gray-600`: content on L3
+The use and the classes of each level are in `site/foundations.md` (`elevationAndShadow.elevation`). In the components:
+- L1: the background of `NeSideDrawer`.
+- L2: the default background of `NeEmptyState`.
+- L2 invert: `NeCard` by default, and the empty states of the Storybook patterns.
 
 ## Icons in mockups
 
 **Where to take them:** from the Nebula Design System artifact, `project/assets/icons/icon-data.js` (Solid, Light and Nethesis custom icons as SVG, names in PascalCase, Light variants ending in `Light`: `block-brick-fire` → `BlockBrickFire`, inactive sidebar `HouseLight`), or the `Icon` component of its bundle. Never placeholders, never Font Awesome from the internet (it lacks the Light and custom icons).
 
-Which icon: the meaning in `site/icons.md`, respecting its "Avoid" column. When a meaning is missing, **ask the designer before choosing** (pending decision): propose the fitting Nethesis custom icons that have no meaning yet (`customIconsWithoutMeaning`; reading from the repo, see `SKILL.md`) and a Font Awesome Solid icon that no other meaning uses. Once chosen, the meaning goes to the dictionary.
+Which icon: the meaning in `site/icons.md`, respecting its "Avoid" column. When a meaning is missing, a new icon is allowed, as `site/icons.md` says; **ask the designer before choosing**: propose the fitting Nethesis custom icons that have no meaning yet (`customIconsWithoutMeaning`; reading from the repo, see `SKILL.md`) and a Font Awesome Solid icon that no other meaning uses. Point out the choice in your answer, so that the UX team can review it and add the meaning to the dictionary.
 
 ## AI
 

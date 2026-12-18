@@ -29,11 +29,12 @@ If this file disagrees with the site or Storybook, the site wins for text, icons
 |---|---|---|
 | Trigger an action | `NeButton` | a hand-styled `<button>`, a click on a `div` or a row |
 | Go to another page or an external site | `NeLink` with an `href` (or a button labelled `Go to …` / `Open …`) | `NeButton` styled as a link; `NeLink` without `href` for an action (use a Tertiary `NeButton`) |
-| Compact familiar action in table/toolbar/card | `NeButton` icon-only + `NeTooltip` | icon without tooltip |
+| Compact familiar action in table/toolbar/card | `NeButton` icon-only + `NeTooltip` | icon without tooltip, except the common icon buttons of "Buttons and actions" in `site/writing-guidelines.md` |
 | Menu of actions (kebab) of a row, card or page | `NeDropdown` | `NeDropdownFilterV2` |
+| Main action with alternatives or other ways to do it, such as the addresses a system answers at | `NeSplitButton` (3.19.0 or later) | `NeButton` next to a `NeDropdown` |
 | Filter a table/list by a data category | `NeDropdownFilterV2` | `NeDropdown`, deprecated `NeDropdownFilter` |
 | Sort a table/list | `NeSortDropdown` (neutral trigger `Sort` + `chevron-down`, never Primary or the product color) | custom select, a Secondary `NeButton` as trigger |
-| Status of an object (Enabled, Disabled, Expired…) | icon + label (team rule, §4) | badge, colored text alone, a colored dot alone |
+| Status of an object (Enabled, Disabled, Expired…) | icon + label; a badge only next to the name of an object or for the severity of an alert (§4) | colored text alone, a colored dot alone |
 | Category, role, type; removable selected item | `NeBadgeV2` | deprecated `NeBadge` |
 | Picture or initials of a user | `NeAvatar` | |
 | Page or list with nothing to show | `NeEmptyState` | plain paragraph |
@@ -70,7 +71,7 @@ Kinds and labels: "Buttons and actions" in `site/writing-guidelines.md`; icons b
 - **One Primary per view**: when the empty state shows the create button, the page header doesn't. Paired actions in modals and drawers are Tertiary + Primary, never two Primary. Danger only to confirm a destructive action.
 - Page-level primary and empty-state buttons use `size="lg"`; row, toolbar and modal buttons the default size. Sizes follow Storybook, not the Figma names.
 - Disabled = 50% opacity, the only allowed use of opacity.
-- **Pending decision:** the create button of a drawer or a modal shows only the action, `Create` (drawer `Create contact` → `Create`). Page header and empty-state buttons keep the object (`Create contact`). Edit drawers end with `Save`.
+- The create button of a drawer or a modal shows only the action, `Create`, while page header and empty-state buttons keep the object: "Buttons and actions" in `site/writing-guidelines.md`.
 - **Row actions (team rule):** when the object has no page of its own, its details are shown in the **edit drawer**: the visible row action is Tertiary `Edit` (`pen-to-square`), the other actions are in the kebab, and the name in the first column is **plain text, not clickable**. `Details` with the eye icon only opens a dedicated page of the object.
 - AI actions: see §11.
 
@@ -78,7 +79,7 @@ Kinds and labels: "Buttons and actions" in `site/writing-guidelines.md`; icons b
 
 ## 3. Icon button — `NeButton` icon-only + `NeTooltip`
 
-Shape (Figma "Icon button"): square 36×36, padding 10, radius 6, icon 16 px; kinds Primary, Secondary, Tertiary (plus AI Light / AI Dark in Figma); hover fills the whole square. No Danger variant: a destructive icon button is Tertiary and opens a confirmation. Build it as Storybook does: the `NeButton` "Icon Only" story wrapped in `NeTooltip` with `trigger-event="mouseenter focus"` (the default `click` is wrong for icon buttons), and an `aria-label` equal to the tooltip. Tooltip text and accessible name: `site/accessibility.md` and "Buttons and actions" in the guidelines.
+Shape (Figma "Icon button"): square 36×36, padding 10, radius 6, icon 16 px; kinds Primary, Secondary, Tertiary (plus AI Light / AI Dark in Figma); hover fills the whole square. No Danger variant: a destructive icon button is Tertiary and opens a confirmation. Build it as Storybook does: the `NeButton` "Icon Only" story wrapped in `NeTooltip` with `trigger-event="mouseenter focus"` (the default `click` is wrong for icon buttons), and an `aria-label` equal to the tooltip. The common icon buttons (row or card menu, a chevron that opens a menu or expands a section, the X that closes a modal, a drawer or a notification) have the `aria-label` but no tooltip. Tooltip text, accessible name and the list of common icon buttons: `site/accessibility.md` and "Buttons and actions" in the guidelines.
 
 ### Kebab menu (team rule from the Nebula Figma file)
 
@@ -93,8 +94,15 @@ Header cells in `Text/Primary neutral`; **every body cell, including the first c
 
 ## 4. Badge — `NeBadgeV2` and statuses
 
-- **Team rule (pending decision): never use a badge for a status.** A status is always **icon + label**: the status icon of `site/icons.md` in its Icon token color (`site/colors.md`), followed by the label in `Text/Primary neutral` (or `Text/Secondary neutral`). The site's accessibility page and the `NeBadgeV2` description in Storybook still mention badges for statuses.
-- Badges only for a category, role or type, for the company an object belongs to (My Nethesis: plain company icon + name, in the color of the company type, as in "Company icons" in `SKILL.md`) and for selected removable items; colors from the Badge tokens of `site/colors.md`, same color = same meaning, never color for variety.
+- **A status is its icon followed by its label**, as `site/accessibility.md` says: the status icon of `site/icons.md` in its Icon token color (`site/colors.md`), followed by the label in `Text/Primary neutral` (or `Text/Secondary neutral`).
+- Badges only for:
+  - a status next to the name of an object, in the same cell or line, such as `Never logged in` next to the name of a user (`site/accessibility.md`);
+  - the severity of an alert: `Critical`, `Warning`, `Info` (`site/accessibility.md`);
+  - a category, role or type;
+  - the company an object belongs to (My Nethesis: plain company icon + name, in the color of the company type, as in "Company icons" in `SKILL.md`);
+  - selected removable items;
+  - a count next to a label, such as the rows of a tab (size `xs`).
+- Colors from the Badge tokens of `site/colors.md`, same color = same meaning, never color for variety.
 
 ---
 
@@ -122,7 +130,7 @@ Copy: "Modals", "Delete confirmation" and "Archive and destroy confirmation" in 
 
 ## 8. Side drawer — `NeSideDrawer`
 
-A modal panel from the right for a form or details too long for a modal (Create item drawer pattern, `patterns.md` §2). Footer Tertiary `Cancel` + Primary `Create` (pending decision) / `Save`. Look: `figma-components.md` §2.
+A modal panel from the right for a form or details too long for a modal (Create item drawer pattern, `patterns.md` §2). Footer Tertiary `Cancel` + Primary `Create` / `Save`. Look: `figma-components.md` §2.
 
 ---
 

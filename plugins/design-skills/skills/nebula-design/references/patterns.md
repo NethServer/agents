@@ -25,7 +25,7 @@ Story: `PatternTablePage`. Team rules on top of it:
   - object without a page of its own: Tertiary `Edit` (`pen-to-square`), opening the edit drawer with all its data; object with a dedicated page: Tertiary `Details` (`eye`, + object name for screen readers);
   - kebab with the other actions, then a **divider**, then `Delete` (`danger: true`), see `components.md` §3;
   - the name in the first column is plain text, **not clickable** (the story shows it as a link-styled button);
-  - statuses as icon + label, never badges (`components.md` §4);
+  - statuses as icon + label, badges only in the cases of `components.md` §4;
   - header cells Text/Primary neutral, every body cell Text/Secondary neutral Regular.
 - Every `NeTableCell` has `:data-label` (card layout on small screens), the actions cell too (`Actions`); in cards the buttons are left-aligned, see `figma-components.md` §8.
 - States to draw: loading (`NeTable :loading`, never an empty state), nothing created, filters match nothing, data.
@@ -34,7 +34,7 @@ In product code strings go through `t()`; in mockups write the real English text
 
 ## 2. Create item drawer
 
-Story: `PatternCreateItemDrawer`. Team rules: footer Tertiary `Cancel` + Primary `Create` (pending decision: the story and the site still say `Create contact`); radio buttons always stacked vertically; edit variant titled `Edit <object>` with `Save`. After saving, the Success toast pattern runs only if the change is applied immediately. Long or multi-step forms → a page with `NeStepper`.
+Story: `PatternCreateItemDrawer`. Team rules: footer Tertiary `Cancel` + Primary `Create`; radio buttons always stacked vertically; edit variant titled `Edit <object>` with `Save`. After saving, the Success toast pattern runs only if the change is applied immediately. Long or multi-step forms → a page with `NeStepper`.
 
 ## 3. Delete item modal
 
