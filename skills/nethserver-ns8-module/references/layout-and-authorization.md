@@ -56,7 +56,20 @@ Other labels modules often need: `org.nethserver.tcp-ports-demand=N` / `udp-port
 (ports given as `TCP_PORT`, `TCP_PORTS`), `org.nethserver.min-core=X.Y.Z` (refuses install on
 older core), `org.nethserver.max-per-node=N`, `org.nethserver.flags=...`. Manual page: `images`.
 
+`max-per-node` is enforced only by the Software Center install dialog
+(`install_destinations` in ns8-core `cluster/modules.py`). The `add-module`
+action does not check it, so a second `add-module` on the same node succeeds.
+A Robot test can check the label, not a refused install.
+
 **Scopes:** `node` (node agent), `cluster` (cluster agent), `<module>@node` (first instance on same node), `<module>@any` (all instances of that module).
+
+Do not grant two roles on scopes that match the same agent, for example
+`traefik@any:reader` and `traefik@node:fulladm`: the node Traefik matches
+both. Roles are not merged (see the comment in ns8-core `cluster/grants.py`),
+and on a real cluster only one of the two was effective, not always the same
+one, so `set-certificate` failed with 403 on some installs. Grant the widest
+role once, for example `traefik@any:fulladm`, or list several roles on one
+scope.
 
 **Available roles:**
 
