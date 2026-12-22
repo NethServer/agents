@@ -49,7 +49,7 @@ the wrong code. A renamed identifier returns nothing, so you notice.
 - `go build .` does not build api-server. Use `go build api-server.go`.
   (`references/repository-and-docs.md`)
 - Keep `validate-input.json` and `validate-output.json` in step with their action. The
-  published API reference is generated from them. (`references/repository-and-docs.md`)
+  agent validates the task input and output against them (`docs/core/validation.md`).
 
 ## Common mistakes
 

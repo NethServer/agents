@@ -82,11 +82,8 @@ repository unless the page says otherwise:
 | Release flow for the core itself | `docs/development_process.md` |
 | Architecture rationale, what runs where | `docs/design.md` |
 | Image build pipeline and SBOM generation | `docs/build_system.md` |
-| How the API documentation is generated and published | `docs/api.md` |
 
-`docs/api.md`: the API reference is generated from `validate-input.json` and
-`validate-output.json` and published to an `apidoc-<branch>` branch. `CONTRIBUTING`
-delegates the release process to `docs/development_process.md`.
+`CONTRIBUTING` delegates the release process to `docs/development_process.md`.
 
 `docs/` is the Jekyll site at nethserver.github.io/ns8-core. Treat it as ground truth,
 except where this skill says the code disagrees.
