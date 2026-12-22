@@ -87,9 +87,12 @@ scope.
 | `accountprovider` | cluster | provide a user domain |
 | `selfadm` | built-in | module's own actions; core grants only `configure-module` |
 
-The builtin `reader` role needs no grant. A read-only action with a `list-`,
-`get-`, `show-` or `read-` prefix is open to every reader, so it must never
-return secrets. See
+The builtin `reader` role exists on every module: core defines it, with the
+`list-`, `get-`, `show-` and `read-` actions, so the module does not declare
+it. Another module still needs an explicit grant to call those actions: on
+a cluster, a module with no grant on a Traefik got 403 on its `list-routes`.
+Declare it, for example `traefik@any:reader`. A read-only action with one of
+these prefixes is open to every reader, so it must never return secrets. See
 <https://nethserver.github.io/ns8-core/core/agents/#roles-and-authorizations>.
 
 ### selfadm — module calling its own actions
