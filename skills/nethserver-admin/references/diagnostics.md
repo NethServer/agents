@@ -29,22 +29,24 @@ If the incident has already passed and the Metrics module is installed, use
 its Prometheus history to compare the affected window with a baseline before
 and after it. Resolve the module ID and node from `api-cli run
 list-installed-modules`. Metrics runs on the cluster leader. On that node,
-confirm the Prometheus container is running, then open a Bash shell in the
-module state directory. Substitute the discovered instance ID for `metrics1`.
+confirm the Prometheus container is running. Substitute the discovered
+instance ID for `metrics1`.
 
 ```bash
 runagent -m metrics1 podman ps --filter name=prometheus
-runagent -m metrics1 bash
 ```
 
-Run the following examples in that shell. Authenticated Metrics serves
+Run each script below as one command: functions, variables and the working
+directory do not survive in the next shell. Authenticated Metrics serves
 Prometheus at the root of `127.0.0.1:9091` and keeps its credentials in
 `basic_auth.json`. Legacy installations use the optional `PROMETHEUS_PATH`
 prefix. The helper passes credentials directly to curl on standard input.
 Keep the legacy path and full URL out of incident reports.
 
 ```bash
+runagent -m metrics1 bash <<'EOF'
 set -o pipefail
+cd "${AGENT_STATE_DIR:?run this script with runagent -m METRICS_ID}" || exit 1
 prom_get() {
     local base=http://127.0.0.1:9091 endpoint=$1
     shift
@@ -67,6 +69,7 @@ prom_get metrics | grep '^prometheus_tsdb_lowest_timestamp_seconds ' &&
 prom_get api/v1/query --data-urlencode 'query=count by (job) (up)' | jq -e "$result" &&
 prom_get api/v1/query --data-urlencode 'query=count by (node, device) (node_disk_io_time_seconds_total)' | jq -e "$result" &&
 prom_get api/v1/query --data-urlencode 'query=count by (node, module, container, device) (ns8_container_blkio_bytes_total{op="read"})' | jq -e "$result"
+EOF
 ```
 
 An unreadable credential file or HTTP 401 is an access failure. Stop and
@@ -83,6 +86,8 @@ that part of the window unverified.
 Use the incident timestamps in UTC and substitute the affected node, module,
 container and device labels in the examples below. Choose one device layer
 to avoid counting the same I/O at the physical disk and its logical volume.
+Run the whole script above again, with these lines in place of the four
+`prom_get` queries at its end:
 
 ```bash
 window=(--data-urlencode 'start=2026-01-01T10:00:00Z' --data-urlencode 'end=2026-01-01T11:00:00Z' --data-urlencode 'step=60s')
@@ -91,8 +96,7 @@ prom_get api/v1/query_range "${window[@]}" --data-urlencode 'query=rate(ns8_cont
 ```
 
 The first query shows disk busy time in percent and the second shows
-container reads in MiB/s. Leave the Metrics shell with `exit` and correlate
-the metrics with access or service logs.
+container reads in MiB/s. Correlate the metrics with access or service logs.
 If Metrics or the relevant series are unavailable, continue with logs and
 the available host diagnostics.
 
