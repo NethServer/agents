@@ -244,9 +244,10 @@ Published by other modules: `certificate-changed` (ns8-traefik), `mail-settings-
 
 ## Routes, ports and firewall
 
-- Publish the web port on loopback only: `--publish 127.0.0.1:${TCP_PORT}:80`.
+- Publish the web port on loopback only: `--publish 127.0.0.1:${TCP_PORT}:80`. `TCP_PORT` requires the label `org.nethserver.tcp-ports-demand=1`: https://nethserver.github.io/ns8-core/modules/port_allocation/
 - Set the route in `configure-module` with `agent.set_route()`. Needs `traefik@node:routeadm`. See https://nethserver.github.io/ns8-core/modules/certificates/
 - `instance` is MODULE_ID. Add a suffix like `-api` only for extra routes. Never rename an existing route.
+- Read `lets_encrypt` from the `configure-module` input, default `False`. Never hard-code `True` as in the manual example: restore and clone pass `False`.
 - Default `http2https` to `True`. Add a UI toggle only if the app must serve plain HTTP.
 - Traefik removes the module routes on removal only if `instance` contains MODULE_ID not next to a letter or digit (`mymodule1-api` yes, `mymodule1api` no).
 - Ports open to the network need `node:fwadm`. Open them in `create-module`, pass `replace_ports=True` if `configure-module` changes them.
