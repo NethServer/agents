@@ -54,7 +54,20 @@ Format: `<scope>:<role>`. Multiple roles on the same scope: `node:fwadm,portsadm
 
 Other labels: https://nethserver.github.io/ns8-core/modules/images/#image-labels. Ports: https://nethserver.github.io/ns8-core/modules/port_allocation/
 
+`max-per-node` is enforced only by the Software Center install dialog
+(`install_destinations` in ns8-core `cluster/modules.py`). The `add-module`
+action does not check it, so a second `add-module` on the same node succeeds.
+A Robot test can check the label, not a refused install.
+
 **Scopes:** `node` (node agent), `cluster` (cluster agent), `<module>@node` (first instance on same node), `<module>@any` (all instances of that module).
+
+Do not grant two roles on scopes that match the same agent, for example
+`traefik@any:reader` and `traefik@node:fulladm`: the node Traefik matches
+both. Roles are not merged (see the comment in ns8-core `cluster/grants.py`),
+and on a real cluster only one of the two was effective, not always the same
+one, so `set-certificate` failed with 403 on some installs. Grant the widest
+role once, for example `traefik@any:fulladm`, or list several roles on one
+scope.
 
 **Available roles:**
 
@@ -72,9 +85,12 @@ Other labels: https://nethserver.github.io/ns8-core/modules/images/#image-labels
 | `accountprovider` | cluster | provide a user domain |
 | `selfadm` | built-in | module's own actions; core grants only `configure-module` |
 
-The builtin `reader` role needs no grant. A read-only action with a `list-`,
-`get-`, `show-` or `read-` prefix is open to every reader, so it must never
-return secrets. See
+The builtin `reader` role exists on every module: core defines it, with the
+`list-`, `get-`, `show-` and `read-` actions, so the module does not declare
+it. Another module still needs an explicit grant to call those actions: on
+a cluster, a module with no grant on a Traefik got 403 on its `list-routes`.
+Declare it, for example `traefik@any:reader`. A read-only action with one of
+these prefixes is open to every reader, so it must never return secrets. See
 <https://nethserver.github.io/ns8-core/core/agents/#roles-and-authorizations>.
 
 ### selfadm — module calling its own actions

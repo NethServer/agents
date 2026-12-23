@@ -242,6 +242,15 @@ Published by core: `smarthost-changed`, `user-domain-changed`,
 Published by other modules: `certificate-changed` (ns8-traefik), `mail-settings-changed`
 (ns8-mail). Grep `event/` in ns8-core for the full current list.
 
+### Node data from list-nodes
+
+`cluster/list-nodes` reads `fqdn` and `main_ip` from Prometheus metrics
+(`ns8_node_info`, `ns8_node_main_ip_address`). Without an answer from the
+metrics module, a node comes back with `main_ip` `127.0.0.1` and an empty
+`fqdn`, and the action still exits 0. After a host name change, the old
+FQDN can stay for a few minutes. Treat `127.0.0.1` and an empty FQDN as
+unknown, and keep the last known value instead of erasing data built from it.
+
 ## Routes, ports and firewall
 
 - Publish the web port on loopback only: `--publish 127.0.0.1:${TCP_PORT}:80`. `TCP_PORT` requires the label `org.nethserver.tcp-ports-demand=1`: https://nethserver.github.io/ns8-core/modules/port_allocation/
@@ -252,6 +261,18 @@ Published by other modules: `certificate-changed` (ns8-traefik), `mail-settings-
 - Traefik removes the module routes on removal only if `instance` contains MODULE_ID not next to a letter or digit (`mymodule1-api` yes, `mymodule1api` no).
 - Ports open to the network need `node:fwadm`. Open them in `create-module`, pass `replace_ports=True` if `configure-module` changes them.
 - The core does not clean the firewall on removal. Remove public services, rich rules, zones and tun in `destroy-module`. See https://nethserver.github.io/ns8-core/core/firewall/
+
+Source addresses in a rootless pod (pasta, Podman 5.3 and later), measured
+on a node. They matter for an app that filters clients by address:
+
+- A loopback publish such as `127.0.0.1:${TCP_PORT}:80` reaches the
+  container on its eth0 address, not on its loopback, with the node address
+  as source. An app bound to `127.0.0.1` inside the container never gets the
+  connection: bind it to `0.0.0.0`, the publish keeps it local to the node.
+- A process on the node that connects to a node address pasta copied into
+  the pod (the addresses of the default route interface) arrives with the
+  source `169.254.1.2`, the `--map-guest-addr` Podman gives pasta.
+- A remote client keeps its real address.
 
 ## Systemd Services
 
