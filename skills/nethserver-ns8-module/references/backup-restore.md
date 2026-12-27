@@ -63,7 +63,7 @@ A clone, or a restore next to its source (`"replace": false`), is an identical c
 
 - **Host name already in use**: not an error, even when another application has it. Do not skip the route, keep the copy stopped or ask for a new name.
 - **User domain missing**: not an error. Keep the domain and the group in the settings, do not switch to a local login. The sysadmin restores the domain too, before or after. Until then nobody logs in with it.
-- `agent.bind_user_domains()` fails on a missing domain. Skip it in the copy, and bind in the `user-domain-changed` handler when the domain comes back.
+- `agent.bind_user_domains()` fails on a missing domain. Skip it in the copy. When the domain comes back, bind it and apply the login settings from an event handler. Handle both `service-ldap-changed` and `user-domain-changed`: a removed internal domain that comes back sends only the first one, an external domain the second one.
 - **Settings page**: keep both checks there. A new host name already in use, or an unknown domain, is still an error. When the copy calls `configure-module`, let it through: accept the host name already saved in the instance, or add an optional input that only the clone and restore steps send.
 - No warning or confirmation in the UI about copies.
 
