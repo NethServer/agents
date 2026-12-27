@@ -58,6 +58,15 @@ To skip files during the copy, use `imageroot/etc/state-filter-rules.rsync`. See
 
 Dump/cleanup scripts (`imageroot/bin/module-dump-state`, `imageroot/bin/module-cleanup-state`) only run during backup — not during clone or restore.
 
+### A copy is identical to its source
+A clone, or a restore next to its source (`"replace": false`), is an identical copy: same host name, login and settings, only Let's Encrypt off. Install it, start it and block nothing. The sysadmin decides which instance to keep or rename.
+
+- **Host name already in use**: not an error, even when another application has it. Do not skip the route, keep the copy stopped or ask for a new name.
+- **User domain missing**: not an error. Keep the domain and the group in the settings, do not switch to a local login. The sysadmin restores the domain too, before or after. Until then nobody logs in with it.
+- `agent.bind_user_domains()` fails on a missing domain. Skip it in the copy, and bind in the `user-domain-changed` handler when the domain comes back.
+- Keep these checks for the Settings page. If `configure-module` runs them, add an optional input that only the clone and restore steps send to skip them.
+- No warning or confirmation in the UI about copies.
+
 ### Volume persistence
 Named Podman volumes are created automatically on first use — no label required.
 Mount in the systemd service:
