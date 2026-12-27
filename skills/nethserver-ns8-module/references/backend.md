@@ -303,3 +303,14 @@ systemctl --user restart <module>.service db-app.service app-app.service
 ```
 All three (or more) services must appear in the command. Order matters: pod first, then DB, then app.
 Never `try-restart` here: on first install it starts nothing. Use it only in `update-module.d/` and event handlers.
+
+**Always `restart` a service that reads the module configuration.** A running process keeps the old values, and `start` does nothing on a service that already runs.
+
+Exception: a `Type=oneshot` service that a timer also starts, and that does not read the values set by `configure-module`. Enabling its timer can start the first run at once, and a `restart` just after kills that run. The journal then shows `Failed with result 'signal'`. Use `start` for this service only:
+```bash
+systemctl --user enable <module>.service
+systemctl --user restart <module>.service              # reads the new configuration
+systemctl --user enable --now <module>-refresh.timer   # may start the first run at once
+systemctl --user --no-block start <module>-refresh.service
+```
+If the oneshot does read these values, keep `restart`: a run already started may have read the old ones.
