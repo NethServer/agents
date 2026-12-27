@@ -38,12 +38,15 @@ data: () => ({
   loading: { getConfiguration: false, configureModule: false },
   error:   { getConfiguration: "", configureModule: "", myField: "" },
   myField: "",
+  isConfigurationRead: false, // Save stays disabled until this is true
 }),
 
 created() { this.getConfiguration(); },
 
 async getConfiguration() {
   this.loading.getConfiguration = true;
+  this.error.getConfiguration = "";
+  this.isConfigurationRead = false;
   const eventId = this.getUuid();
   this.core.$root.$once(`get-configuration-completed-${eventId}`, this.getConfigurationCompleted);
   this.core.$root.$once(`get-configuration-aborted-${eventId}`,   this.getConfigurationAborted);
@@ -55,10 +58,17 @@ async getConfiguration() {
 },
 getConfigurationCompleted(taskContext, taskResult) {
   this.myField = taskResult.output.my_field;
+  this.isConfigurationRead = true;
+  this.loading.getConfiguration = false;
+},
+getConfigurationAborted(taskResult, taskContext) {
+  console.error(`${taskContext.action} aborted`, taskResult);
+  this.error.getConfiguration = this.$t("error.generic_error");
   this.loading.getConfiguration = false;
 },
 
 async configureModule() {
+  if (!this.isConfigurationRead) return; // Enter in a field submits even when the button is disabled
   if (!this.validateConfigureModule()) return;
   this.loading.configureModule = true;
   const eventId = this.getUuid();
@@ -93,6 +103,12 @@ configureModuleValidationFailed(validationErrors) {
   this.focusElement(validationErrors[0].parameter);
 },
 ```
+
+**Never save a form that was not read.** When the read fails, the form still holds its default values. A save then writes them over the stored settings: it can erase them, or turn off an option such as the login.
+
+- Disable Save until the read succeeds. `loading` is not enough: it is also `false` after a failed read.
+- Check the same flag in the save method, and in every other action that saves (add, delete, toggle).
+- Show the read error on the page, so the user knows why Save is disabled.
 
 Backend validation payload: `[{field, parameter, value, error}]` — `parameter` maps to `error` object key.
 
@@ -132,9 +148,12 @@ Pattern: `@carbon/icons-vue/es/<kebab-name>/<size>`. Variants use double dash: `
     :disabled="loading.getConfiguration || loading.configureModule" />
 
   <NsButton kind="primary" :icon="Save20" :loading="loading.configureModule"
-    :disabled="loading.getConfiguration || loading.configureModule">
+    :disabled="!isConfigurationRead || loading.getConfiguration || loading.configureModule">
     {{ $t("settings.save") }}
   </NsButton>
+
+  <NsInlineNotification v-if="error.getConfiguration" kind="error"
+    :title="$t('action.get-configuration')" :description="error.getConfiguration" :showCloseButton="false" />
 
   <NsInlineNotification v-if="error.configureModule" kind="error"
     :title="$t('action.configure-module')" :description="error.configureModule" :showCloseButton="false" />
